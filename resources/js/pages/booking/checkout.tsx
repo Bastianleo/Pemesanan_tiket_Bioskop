@@ -112,7 +112,7 @@ export default function CheckoutPage({
                 },
                 onSuccess: () => {
                     setVoucherCodeInput('');
-                    toast.success('Kode promo berhasil digunakan!');
+                    toast.success('Kode promo berhasil digunakan.');
                 },
                 onFinish: () => setIsApplyingVoucher(false),
             },
@@ -247,15 +247,15 @@ export default function CheckoutPage({
                     {/* Header with countdown timer */}
                     <div className="flex flex-col justify-between gap-4 border-b border-[#27272A] pb-6 md:flex-row md:items-center">
                         <div>
-                            <span className="mb-1 block text-xs font-medium tracking-wider text-[#71717A] uppercase">
-                                Langkah 2 dari 3: Checkout & Pembayaran
+                            <span className="mb-1 block text-xs font-medium text-[#A1A1AA]">
+                                Langkah 2 dari 3: Checkout dan Pembayaran
                             </span>
-                            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                                 Ringkasan Pemesanan Tiket
                             </h1>
-                            <p className="mt-0.5 text-xs text-[#A1A1AA] sm:text-sm">
+                            <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                                 Kode Booking:{' '}
-                                <span className="font-mono font-semibold text-white">
+                                <span className="font-mono font-semibold text-white tabular-nums">
                                     {booking.booking_code}
                                 </span>
                             </p>
@@ -263,12 +263,15 @@ export default function CheckoutPage({
 
                         {/* Hold Timer Widget */}
                         <div className="flex items-center gap-3 rounded-xl border border-[#27272A] bg-[#18181B] px-4 py-2.5">
-                            <Clock className="size-5 text-[#E50914]" />
+                            <Clock
+                                className="size-5 text-[#E50914]"
+                                aria-hidden="true"
+                            />
                             <div>
-                                <div className="text-[10px] font-medium tracking-wider text-[#71717A] uppercase">
+                                <div className="text-xs text-[#71717A]">
                                     Sisa Waktu
                                 </div>
-                                <div className="font-mono text-xl font-bold text-white">
+                                <div className="font-mono text-xl font-semibold text-white tabular-nums">
                                     {formatTimer(remainingSeconds)}
                                 </div>
                             </div>
@@ -383,19 +386,19 @@ export default function CheckoutPage({
                                             </div>
 
                                             {/* Chosen Seats */}
-                                            <div className="border-t border-[#27272A] pt-2">
-                                                <div className="mb-1 text-[11px] font-medium text-[#71717A] uppercase">
+                                            <div className="border-t border-[#27272A] pt-2.5">
+                                                <div className="mb-1.5 text-xs font-medium text-[#71717A]">
                                                     Kursi Terpilih (
                                                     {booking.booking_seats
                                                         ?.length ?? 0}
-                                                    ):
+                                                    )
                                                 </div>
                                                 <div className="flex flex-wrap gap-1.5">
                                                     {booking.booking_seats?.map(
                                                         (bs) => (
                                                             <span
                                                                 key={bs.id}
-                                                                className="rounded border border-[#27272A] bg-[#111114] px-2 py-0.5 font-mono text-xs text-zinc-200"
+                                                                className="rounded-md border border-[#27272A] bg-[#111114] px-2.5 py-0.5 font-mono text-xs text-zinc-200 tabular-nums"
                                                             >
                                                                 {
                                                                     bs.seat
@@ -423,47 +426,58 @@ export default function CheckoutPage({
                             <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                                 <CardContent className="space-y-4 p-5">
                                     <div className="flex items-center gap-2 border-b border-[#27272A] pb-3">
-                                        <CreditCard className="size-4 text-[#E50914]" />
+                                        <CreditCard
+                                            className="size-4 text-[#E50914]"
+                                            aria-hidden="true"
+                                        />
                                         <h3 className="text-sm font-semibold text-white">
                                             Pilih Metode Pembayaran
                                         </h3>
                                     </div>
 
-                                    <div className="space-y-4">
+                                    <div
+                                        role="radiogroup"
+                                        aria-label="Metode pembayaran"
+                                        className="space-y-4"
+                                    >
                                         {paymentMethods.map((grp) => (
                                             <div
                                                 key={grp.category}
                                                 className="space-y-2"
                                             >
-                                                <div className="text-xs font-medium tracking-wider text-[#71717A] uppercase">
+                                                <div className="text-xs font-medium text-[#71717A]">
                                                     {grp.category}
                                                 </div>
-                                                <div className="grid grid-cols-1 gap-1.5">
+                                                <div className="grid grid-cols-1 gap-2">
                                                     {grp.items.map((m) => {
                                                         const Icon = m.icon;
                                                         const isSelected =
                                                             selectedMethod ===
                                                             m.id;
                                                         return (
-                                                            <div
+                                                            <button
                                                                 key={m.id}
+                                                                type="button"
+                                                                role="radio"
+                                                                aria-checked={
+                                                                    isSelected
+                                                                }
                                                                 onClick={() =>
                                                                     setSelectedMethod(
                                                                         m.id,
                                                                     )
                                                                 }
-                                                                className={`flex cursor-pointer items-center justify-between rounded-lg border p-3 transition-colors ${
+                                                                className={`flex w-full items-center justify-between rounded-lg border p-3 text-left transition-colors ${
                                                                     isSelected
-                                                                        ? 'border-[#E50914] bg-zinc-900'
+                                                                        ? 'border-[#E50914] bg-[#222226]'
                                                                         : 'border-[#27272A] bg-[#111114] hover:border-zinc-700'
                                                                 }`}
                                                             >
                                                                 <div className="flex items-center gap-3">
-                                                                    <div
-                                                                        className={`rounded-lg p-2 ${isSelected ? 'bg-[#E50914] text-white' : 'bg-zinc-800 text-zinc-300'}`}
-                                                                    >
-                                                                        <Icon className="size-4" />
-                                                                    </div>
+                                                                    <Icon
+                                                                        className={`size-4 shrink-0 ${isSelected ? 'text-[#E50914]' : 'text-zinc-400'}`}
+                                                                        aria-hidden="true"
+                                                                    />
                                                                     <div>
                                                                         <div className="flex items-center gap-2">
                                                                             <span className="text-xs font-semibold text-white">
@@ -472,12 +486,12 @@ export default function CheckoutPage({
                                                                                 }
                                                                             </span>
                                                                             {m.popular && (
-                                                                                <span className="py-0.2 rounded bg-zinc-800 px-1.5 text-[9px] font-medium text-zinc-300">
+                                                                                <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-medium text-zinc-300">
                                                                                     Rekomendasi
                                                                                 </span>
                                                                             )}
                                                                         </div>
-                                                                        <p className="mt-0.5 text-[11px] text-[#71717A]">
+                                                                        <p className="mt-0.5 text-xs text-[#71717A]">
                                                                             {
                                                                                 m.desc
                                                                             }
@@ -486,13 +500,14 @@ export default function CheckoutPage({
                                                                 </div>
 
                                                                 <div
-                                                                    className={`flex size-4 items-center justify-center rounded-full border ${isSelected ? 'border-[#E50914] bg-[#E50914]' : 'border-zinc-700'}`}
+                                                                    aria-hidden="true"
+                                                                    className={`flex size-4 shrink-0 items-center justify-center rounded-full border ${isSelected ? 'border-[#E50914] bg-[#E50914]' : 'border-zinc-600'}`}
                                                                 >
                                                                     {isSelected && (
                                                                         <div className="size-1.5 rounded-full bg-white" />
                                                                     )}
                                                                 </div>
-                                                            </div>
+                                                            </button>
                                                         );
                                                     })}
                                                 </div>
@@ -577,7 +592,7 @@ export default function CheckoutPage({
                                                         isApplyingVoucher ||
                                                         !voucherCodeInput.trim()
                                                     }
-                                                    className="h-9 shrink-0 rounded-lg bg-emerald-600 px-3.5 text-xs text-white hover:bg-emerald-700"
+                                                    className="h-9 shrink-0 rounded-lg bg-zinc-800 px-3.5 text-xs text-white hover:bg-zinc-700"
                                                 >
                                                     {isApplyingVoucher
                                                         ? '...'
@@ -588,7 +603,10 @@ export default function CheckoutPage({
                                             {(voucherError ||
                                                 pageErrors.voucher_code) && (
                                                 <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-950/40 p-2.5 text-xs text-red-400">
-                                                    <AlertCircle className="size-3.5 shrink-0 text-red-400" />
+                                                    <AlertCircle
+                                                        className="size-3.5 shrink-0 text-red-400"
+                                                        aria-hidden="true"
+                                                    />
                                                     <span>
                                                         {voucherError ||
                                                             pageErrors.voucher_code}
@@ -602,9 +620,9 @@ export default function CheckoutPage({
                                     {!booking.voucher &&
                                         availableVouchers.length > 0 && (
                                             <div className="mt-3 border-t border-[#27272A] pt-3">
-                                                <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-[#71717A] uppercase">
-                                                    <span>Promo Tersedia:</span>
-                                                    <span className="text-[10px] text-zinc-500">
+                                                <div className="mb-2 flex items-center justify-between text-xs text-[#71717A]">
+                                                    <span>Promo tersedia</span>
+                                                    <span className="tabular-nums">
                                                         {
                                                             availableVouchers.length
                                                         }{' '}
@@ -616,30 +634,25 @@ export default function CheckoutPage({
                                                         (v) => (
                                                             <div
                                                                 key={v.id}
-                                                                onClick={() =>
-                                                                    handleApplyVoucher(
-                                                                        v.code,
-                                                                    )
-                                                                }
-                                                                className="flex cursor-pointer items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] p-2.5 transition-colors hover:bg-zinc-800"
+                                                                className="flex items-center justify-between gap-2 rounded-lg border border-[#27272A] bg-[#111114] p-2.5"
                                                             >
-                                                                <div>
+                                                                <div className="min-w-0">
                                                                     <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
                                                                         <span className="font-mono text-emerald-400">
                                                                             {
                                                                                 v.code
                                                                             }
                                                                         </span>
-                                                                        <span>
+                                                                        <span aria-hidden="true">
                                                                             •
                                                                         </span>
-                                                                        <span className="text-[#A1A1AA]">
+                                                                        <span className="truncate text-[#A1A1AA]">
                                                                             {
                                                                                 v.title
                                                                             }
                                                                         </span>
                                                                     </div>
-                                                                    <div className="text-[10px] text-[#71717A]">
+                                                                    <div className="text-[11px] text-[#71717A] tabular-nums">
                                                                         Min.{' '}
                                                                         {formatRupiah(
                                                                             v.min_purchase,
@@ -647,9 +660,15 @@ export default function CheckoutPage({
                                                                     </div>
                                                                 </div>
                                                                 <Button
+                                                                    type="button"
                                                                     size="sm"
                                                                     variant="outline"
-                                                                    className="h-6 rounded border-[#27272A] bg-[#18181B] text-[11px] text-zinc-300 hover:text-white"
+                                                                    onClick={() =>
+                                                                        handleApplyVoucher(
+                                                                            v.code,
+                                                                        )
+                                                                    }
+                                                                    className="h-7 shrink-0 rounded-md border-[#27272A] bg-[#18181B] px-2.5 text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226] hover:text-white"
                                                                 >
                                                                     Pakai
                                                                 </Button>
@@ -669,21 +688,21 @@ export default function CheckoutPage({
                                         Rincian Pembayaran
                                     </h3>
 
-                                    <div className="space-y-2 text-xs text-[#A1A1AA]">
+                                    <div className="space-y-2 text-xs text-[#A1A1AA] tabular-nums">
                                         <div className="flex justify-between">
                                             <span>
                                                 Harga Tiket (
                                                 {booking.booking_seats?.length}{' '}
                                                 kursi)
                                             </span>
-                                            <span className="font-medium text-white">
+                                            <span className="font-mono font-medium text-white">
                                                 {formatRupiah(booking.subtotal)}
                                             </span>
                                         </div>
 
                                         <div className="flex justify-between">
                                             <span>Biaya Layanan & Pajak</span>
-                                            <span className="font-medium text-white">
+                                            <span className="font-mono font-medium text-white">
                                                 {formatRupiah(
                                                     booking.service_fee,
                                                 )}
@@ -696,7 +715,7 @@ export default function CheckoutPage({
                                                     Diskon Promo (
                                                     {booking.voucher?.code})
                                                 </span>
-                                                <span>
+                                                <span className="font-mono">
                                                     -
                                                     {formatRupiah(
                                                         booking.discount_amount,
@@ -708,10 +727,10 @@ export default function CheckoutPage({
 
                                     <div className="flex items-center justify-between border-t border-[#27272A] pt-3">
                                         <div>
-                                            <div className="text-[10px] font-medium text-[#71717A] uppercase">
+                                            <div className="text-xs text-[#71717A]">
                                                 Total Pembayaran
                                             </div>
-                                            <div className="font-mono text-xl font-bold text-white">
+                                            <div className="font-mono text-xl font-semibold text-white tabular-nums">
                                                 {formatRupiah(
                                                     booking.total_amount,
                                                 )}
@@ -724,14 +743,17 @@ export default function CheckoutPage({
                                                 isPaying ||
                                                 remainingSeconds <= 0
                                             }
-                                            className="h-10 rounded-lg bg-[#E50914] px-5 text-xs font-medium text-white hover:bg-red-700 sm:text-sm"
+                                            className="h-10 rounded-lg bg-[#E50914] px-5 text-xs font-medium text-white hover:bg-[#C10711] sm:text-sm"
                                         >
                                             {isPaying ? (
                                                 'Memproses...'
                                             ) : (
                                                 <span className="flex items-center gap-1.5">
                                                     Bayar Sekarang{' '}
-                                                    <ChevronRight className="size-4" />
+                                                    <ChevronRight
+                                                        className="size-4"
+                                                        aria-hidden="true"
+                                                    />
                                                 </span>
                                             )}
                                         </Button>

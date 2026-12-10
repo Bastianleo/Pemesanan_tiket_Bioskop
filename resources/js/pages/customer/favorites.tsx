@@ -35,15 +35,12 @@ export default function MyFavoritesPage({ favorites }: Props) {
                     {/* Header Banner */}
                     <div className="flex flex-col gap-6 border-b border-[#27272A] pb-6 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1 text-left">
-                            <span className="text-xs font-medium tracking-wider text-[#71717A] uppercase">
-                                Koleksi Pribadi
-                            </span>
-                            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                                Film Favorit Saya (Wishlist)
+                            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                                Film Favorit
                             </h1>
                             <p className="max-w-xl text-xs text-[#A1A1AA] sm:text-sm">
-                                Daftar film bioskop pilihan yang Anda simpan
-                                untuk ditonton.
+                                Daftar film pilihan yang Anda simpan untuk
+                                ditonton.
                             </p>
                         </div>
 
@@ -51,15 +48,21 @@ export default function MyFavoritesPage({ favorites }: Props) {
                             <Link href="/dashboard">
                                 <Button
                                     variant="outline"
-                                    className="h-9 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:bg-zinc-800"
+                                    className="h-9 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226]"
                                 >
-                                    <ArrowLeft className="mr-1.5 size-3.5" />
+                                    <ArrowLeft
+                                        className="mr-1.5 size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     <span>Dashboard</span>
                                 </Button>
                             </Link>
                             <Link href="/movies">
-                                <Button className="h-9 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-red-700">
-                                    <Film className="mr-1.5 size-3.5" />
+                                <Button className="h-9 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]">
+                                    <Film
+                                        className="mr-1.5 size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     <span>Katalog Film</span>
                                 </Button>
                             </Link>
@@ -94,8 +97,8 @@ export default function MyFavoritesPage({ favorites }: Props) {
                                                 loading="lazy"
                                             />
 
-                                            <div className="absolute top-2 left-2">
-                                                <span className="rounded border border-zinc-800 bg-black/80 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
+                                            <div className="pointer-events-none absolute top-2.5 left-2.5">
+                                                <span className="rounded-md border border-white/10 bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-zinc-200 backdrop-blur-sm">
                                                     {movie.rating_age}
                                                 </span>
                                             </div>
@@ -107,10 +110,14 @@ export default function MyFavoritesPage({ favorites }: Props) {
                                                         movie.id,
                                                     )
                                                 }
-                                                className="absolute top-2 right-2 rounded-lg bg-black/70 p-1.5 text-white transition-colors hover:bg-red-600"
+                                                aria-label={`Hapus ${movie.title} dari favorit`}
+                                                className="absolute top-2.5 right-2.5 flex size-8 items-center justify-center rounded-lg border border-white/10 bg-black/70 text-white transition-colors hover:border-red-600 hover:bg-[#E50914]"
                                                 title="Hapus dari Favorit"
                                             >
-                                                <Trash2 className="size-3.5" />
+                                                <Trash2
+                                                    className="size-3.5"
+                                                    aria-hidden="true"
+                                                />
                                             </button>
                                         </div>
 
@@ -118,11 +125,14 @@ export default function MyFavoritesPage({ favorites }: Props) {
                                             <h3 className="truncate text-sm font-semibold text-white">
                                                 {movie.title}
                                             </h3>
-                                            <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
-                                                <Clock className="size-3 text-[#71717A]" />
-                                                <span>
+                                            <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+                                                <Clock
+                                                    className="size-3.5 text-[#71717A]"
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="tabular-nums">
                                                     {movie.duration_minutes}{' '}
-                                                    Menit
+                                                    menit
                                                 </span>
                                             </div>
                                         </CardContent>
@@ -133,8 +143,11 @@ export default function MyFavoritesPage({ favorites }: Props) {
                                             href={`/movies/${movie.slug}`}
                                             className="block"
                                         >
-                                            <Button className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#E50914] py-1.5 text-xs font-medium text-white hover:bg-red-700">
-                                                <Ticket className="size-3.5" />
+                                            <Button className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]">
+                                                <Ticket
+                                                    className="size-3.5"
+                                                    aria-hidden="true"
+                                                />
                                                 <span>Pesan Tiket</span>
                                             </Button>
                                         </Link>
@@ -144,18 +157,21 @@ export default function MyFavoritesPage({ favorites }: Props) {
                         </div>
                     ) : (
                         <div className="space-y-3 rounded-xl border border-[#27272A] bg-[#111114] p-8 text-center sm:p-12">
-                            <Heart className="mx-auto size-8 text-[#71717A]" />
-                            <div className="space-y-0.5">
+                            <Heart
+                                className="mx-auto size-8 text-[#71717A]"
+                                aria-hidden="true"
+                            />
+                            <div className="space-y-1">
                                 <h3 className="text-sm font-semibold text-zinc-200">
                                     Belum Ada Film Favorit
                                 </h3>
                                 <p className="text-xs text-[#71717A]">
-                                    Klik tombol Favorit pada film yang Anda
-                                    sukai di katalog untuk menyimpannya di sini.
+                                    Klik tombol Favorit pada halaman film yang
+                                    Anda sukai untuk menyimpannya di sini.
                                 </p>
                             </div>
                             <Link href="/movies" className="inline-block pt-1">
-                                <Button className="rounded-lg bg-[#E50914] px-4 py-2 text-xs font-medium text-white hover:bg-red-700">
+                                <Button className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]">
                                     Jelajahi Film
                                 </Button>
                             </Link>

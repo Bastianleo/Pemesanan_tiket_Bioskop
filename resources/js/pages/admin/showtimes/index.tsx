@@ -104,33 +104,33 @@ export default function AdminShowtimesIndex({
             <Head title="Manajemen Jadwal Tayang - Admin" />
 
             <div className="space-y-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Jadwal Tayang Film
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Atur slot jam tayang studio dan harga tiket bioskop.
                         </p>
                     </div>
 
                     <Button
                         onClick={() => setIsCreateOpen(true)}
-                        className="bg-blue-600 font-medium text-white hover:bg-blue-700"
+                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                     >
-                        <Plus className="mr-1.5 size-4" />
+                        <Plus className="mr-1.5 size-4" aria-hidden="true" />
                         Tambah Jadwal Tayang
                     </Button>
                 </div>
 
                 {/* Filter Date & Movie */}
-                <Card className="border-zinc-800/80 bg-zinc-900/40">
+                <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                     <CardContent className="pt-6">
                         <div className="flex flex-wrap items-center gap-4">
                             <div className="flex items-center gap-2">
                                 <Label
                                     htmlFor="date_filter"
-                                    className="text-xs text-zinc-400"
+                                    className="text-xs text-[#A1A1AA]"
                                 >
                                     Tanggal:
                                 </Label>
@@ -141,11 +141,11 @@ export default function AdminShowtimesIndex({
                                     onChange={(e) =>
                                         handleDateChange(e.target.value)
                                     }
-                                    className="w-44 border-zinc-800 bg-zinc-950/60 text-xs text-white"
+                                    className="w-44 border-[#27272A] bg-[#111114] text-xs text-white"
                                 />
                             </div>
 
-                            <div className="text-xs text-zinc-500">
+                            <div className="text-xs text-[#71717A] tabular-nums">
                                 Menampilkan {showtimes.total} penayangan
                                 terdaftar pada tanggal terpilih.
                             </div>
@@ -154,7 +154,7 @@ export default function AdminShowtimesIndex({
                 </Card>
 
                 {/* Showtimes Table */}
-                <Card className="border-zinc-800/80 bg-zinc-900/40">
+                <Card className="overflow-hidden rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                     <CardContent className="p-0">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm text-zinc-300">
@@ -466,14 +466,14 @@ export default function AdminShowtimesIndex({
                                     type="button"
                                     variant="outline"
                                     onClick={() => setIsCreateOpen(false)}
-                                    className="border-zinc-800"
+                                    className="border-[#27272A] bg-[#18181B] text-zinc-200 hover:bg-[#222226]"
                                 >
                                     Batal
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-emerald-600 font-medium text-white hover:bg-emerald-700"
+                                    className="bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                                 >
                                     Simpan Jadwal
                                 </Button>

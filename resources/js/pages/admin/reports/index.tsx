@@ -85,12 +85,12 @@ export default function AdminReportsIndex({
             <Head title="Laporan & Export Finansial - Admin" />
 
             <div className="space-y-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Laporan Finansial & Okupansi
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Analisis pendapatan kotor, tiket terjual, dan
                             performa cabang bioskop.
                         </p>
@@ -98,15 +98,15 @@ export default function AdminReportsIndex({
 
                     <Button
                         onClick={handleExportPdf}
-                        className="bg-blue-600 font-medium text-white shadow-lg shadow-blue-900/30 hover:bg-blue-700"
+                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                     >
-                        <Download className="mr-1.5 size-4" />
+                        <Download className="mr-1.5 size-4" aria-hidden="true" />
                         Download Laporan PDF
                     </Button>
                 </div>
 
                 {/* Date Filter Bar */}
-                <Card className="border-zinc-800/80 bg-zinc-900/40">
+                <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                     <CardContent className="pt-6">
                         <div className="flex flex-wrap items-end gap-4">
                             <div className="grid gap-1.5">

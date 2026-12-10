@@ -1,12 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
-    Compass,
-    Film,
     Heart,
+    LayoutDashboard,
     LogOut,
-    MapPin,
+    Menu,
     Shield,
-    Sparkles,
     Ticket,
     User as UserIcon,
 } from 'lucide-react';
@@ -21,6 +19,13 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+    Sheet,
+    SheetContent,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from '@/components/ui/sheet';
 import type { User } from '@/types';
 
 interface PageProps {
@@ -36,7 +41,8 @@ interface PageProps {
 
 export default function CinemaLayout({ children }: PropsWithChildren) {
     const { auth, flash } = usePage<PageProps>().props;
-    const [selectedCity, setSelectedCity] = useState('Jakarta Pusat');
+    const currentUrl = usePage().url;
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     useEffect(() => {
         if (flash.success) {
@@ -47,95 +53,139 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
         }
     }, [flash]);
 
-    const cities = ['Jakarta Pusat', 'Jakarta Selatan', 'Bandung', 'Surabaya'];
+    const navLinks = [
+        { label: 'Beranda', href: '/', match: (url: string) => url === '/' },
+        {
+            label: 'Sedang Tayang',
+            href: '/movies?status=now_showing',
+            match: (url: string) => url.includes('status=now_showing'),
+        },
+        {
+            label: 'Akan Datang',
+            href: '/movies?status=upcoming',
+            match: (url: string) => url.includes('status=upcoming'),
+        },
+        {
+            label: 'Katalog Film',
+            href: '/movies',
+            match: (url: string) =>
+                url === '/movies' ||
+                (url.startsWith('/movies?') && !url.includes('status=')),
+        },
+    ];
 
     return (
-        <div className="flex min-h-screen flex-col overflow-x-clip bg-[#09090B] text-[#FAFAFA] selection:bg-[#E50914] selection:text-white">
+        <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#09090B] text-[#FAFAFA] selection:bg-[#E50914] selection:text-white">
             <Toaster position="top-right" richColors theme="dark" />
 
             {/* Navigation Header */}
             <header className="sticky top-0 z-50 border-b border-[#27272A] bg-[#09090B]/95 backdrop-blur-md">
                 <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
-                    {/* Brand Logo & City Selector */}
-                    <div className="flex shrink-0 items-center gap-5 sm:gap-6">
+                    {/* Left: Mobile Drawer Trigger + Brand Logo */}
+                    <div className="flex shrink-0 items-center gap-3">
+                        <Sheet
+                            open={mobileMenuOpen}
+                            onOpenChange={setMobileMenuOpen}
+                        >
+                            <SheetTrigger asChild>
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Buka menu navigasi"
+                                    className="size-10 rounded-lg text-[#A1A1AA] hover:bg-[#18181B] hover:text-white md:hidden"
+                                >
+                                    <Menu className="size-5" aria-hidden="true" />
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent
+                                side="left"
+                                className="w-72 border-[#27272A] bg-[#111114] p-0 text-[#FAFAFA]"
+                            >
+                                <SheetHeader className="border-b border-[#27272A] px-6 py-4 text-left">
+                                    <SheetTitle>
+                                        <AppLogo />
+                                    </SheetTitle>
+                                </SheetHeader>
+                                <nav
+                                    aria-label="Navigasi utama"
+                                    className="flex flex-col gap-1 p-4"
+                                >
+                                    {navLinks.map((item) => {
+                                        const active = item.match(currentUrl);
+                                        return (
+                                            <Link
+                                                key={item.href}
+                                                href={item.href}
+                                                onClick={() =>
+                                                    setMobileMenuOpen(false)
+                                                }
+                                                className={`flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors ${
+                                                    active
+                                                        ? 'bg-[#222226] text-white'
+                                                        : 'text-[#A1A1AA] hover:bg-[#18181B] hover:text-white'
+                                                }`}
+                                            >
+                                                {item.label}
+                                            </Link>
+                                        );
+                                    })}
+                                </nav>
+                            </SheetContent>
+                        </Sheet>
+
                         <Link href="/" className="shrink-0">
                             <AppLogo />
                         </Link>
-
-                        <div className="hidden h-5 w-px bg-[#27272A] sm:block" />
-
-                        {/* City Selector Pill */}
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <button className="hidden items-center gap-1.5 rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-zinc-700 hover:text-white sm:flex">
-                                    <MapPin className="size-3.5 shrink-0 text-zinc-400" />
-                                    <span>{selectedCity}</span>
-                                </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent className="border-[#27272A] bg-[#18181B] text-white">
-                                {cities.map((city) => (
-                                    <DropdownMenuItem
-                                        key={city}
-                                        onClick={() => setSelectedCity(city)}
-                                        className="cursor-pointer text-xs text-[#FAFAFA] hover:bg-zinc-800"
-                                    >
-                                        <MapPin className="mr-2 size-3 text-zinc-400" />
-                                        {city}
-                                    </DropdownMenuItem>
-                                ))}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
                     </div>
 
-                    {/* Navigation Menu Links */}
-                    <nav className="hidden items-center gap-7 text-sm font-medium text-[#A1A1AA] md:flex">
-                        <Link
-                            href="/"
-                            className="transition-colors hover:text-white"
-                        >
-                            Beranda
-                        </Link>
-                        <Link
-                            href="/movies?status=now_showing"
-                            className="transition-colors hover:text-white"
-                        >
-                            Sedang Tayang
-                        </Link>
-                        <Link
-                            href="/movies?status=upcoming"
-                            className="transition-colors hover:text-white"
-                        >
-                            Akan Datang
-                        </Link>
-                        <Link
-                            href="/movies"
-                            className="transition-colors hover:text-white"
-                        >
-                            Katalog Lengkap
-                        </Link>
+                    {/* Desktop Navigation Links */}
+                    <nav
+                        aria-label="Navigasi utama"
+                        className="hidden items-center gap-7 text-sm font-medium md:flex"
+                    >
+                        {navLinks.map((item) => {
+                            const active = item.match(currentUrl);
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`transition-colors ${
+                                        active
+                                            ? 'text-white'
+                                            : 'text-[#A1A1AA] hover:text-white'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     {/* User Action Buttons */}
                     <div className="flex shrink-0 items-center gap-3">
-                        {/* Auth State Button */}
                         {auth.user ? (
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <button className="flex items-center gap-2 rounded-lg border border-[#27272A] bg-[#18181B] p-1.5 pr-3 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-zinc-700">
-                                        <div className="flex size-6 items-center justify-center rounded bg-[#E50914] text-[11px] font-bold text-white">
+                                    <button
+                                        type="button"
+                                        aria-label="Menu akun pengguna"
+                                        className="flex h-10 items-center gap-2.5 rounded-lg border border-[#27272A] bg-[#18181B] px-2.5 pr-3 text-xs font-medium text-[#FAFAFA] transition-colors hover:border-zinc-700 hover:bg-[#222226]"
+                                    >
+                                        <span className="flex size-6 items-center justify-center rounded bg-[#E50914] text-[11px] font-semibold text-white">
                                             {auth.user.name.charAt(0)}
-                                        </div>
-                                        <span className="max-w-[100px] truncate">
+                                        </span>
+                                        <span className="max-w-[110px] truncate">
                                             {auth.user.name}
                                         </span>
                                     </button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent
                                     align="end"
-                                    className="w-52 border-[#27272A] bg-[#18181B] text-white"
+                                    className="w-56 border-[#27272A] bg-[#18181B] text-white"
                                 >
                                     <div className="px-3 py-2 text-xs">
-                                        <div className="font-semibold text-zinc-200">
+                                        <div className="font-medium text-zinc-100">
                                             {auth.user.name}
                                         </div>
                                         <div className="truncate text-[#71717A]">
@@ -150,7 +200,10 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                                 href="/admin"
                                                 className="flex cursor-pointer items-center gap-2 text-red-400"
                                             >
-                                                <Shield className="size-4" />
+                                                <Shield
+                                                    className="size-4"
+                                                    aria-hidden="true"
+                                                />
                                                 <span>Admin Dashboard</span>
                                             </Link>
                                         </DropdownMenuItem>
@@ -161,7 +214,10 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                             href="/dashboard"
                                             className="flex cursor-pointer items-center gap-2 text-zinc-200"
                                         >
-                                            <Sparkles className="size-4 text-zinc-400" />
+                                            <LayoutDashboard
+                                                className="size-4 text-zinc-400"
+                                                aria-hidden="true"
+                                            />
                                             <span>Dashboard Akun</span>
                                         </Link>
                                     </DropdownMenuItem>
@@ -171,7 +227,10 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                             href="/my-tickets"
                                             className="flex cursor-pointer items-center gap-2 text-zinc-200"
                                         >
-                                            <Ticket className="size-4 text-zinc-400" />
+                                            <Ticket
+                                                className="size-4 text-zinc-400"
+                                                aria-hidden="true"
+                                            />
                                             <span>Tiket Bioskop Saya</span>
                                         </Link>
                                     </DropdownMenuItem>
@@ -181,8 +240,11 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                             href="/favorites"
                                             className="flex cursor-pointer items-center gap-2 text-zinc-200"
                                         >
-                                            <Heart className="size-4 text-zinc-400" />
-                                            <span>Film Favorit (Wishlist)</span>
+                                            <Heart
+                                                className="size-4 text-zinc-400"
+                                                aria-hidden="true"
+                                            />
+                                            <span>Film Favorit</span>
                                         </Link>
                                     </DropdownMenuItem>
 
@@ -191,7 +253,10 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                             href="/settings/profile"
                                             className="flex cursor-pointer items-center gap-2 text-zinc-200"
                                         >
-                                            <UserIcon className="size-4 text-zinc-400" />
+                                            <UserIcon
+                                                className="size-4 text-zinc-400"
+                                                aria-hidden="true"
+                                            />
                                             <span>Pengaturan Profil</span>
                                         </Link>
                                     </DropdownMenuItem>
@@ -204,8 +269,11 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                             as="button"
                                             className="flex w-full cursor-pointer items-center gap-2 text-red-400"
                                         >
-                                            <LogOut className="size-4" />
-                                            <span>Keluar (Logout)</span>
+                                            <LogOut
+                                                className="size-4"
+                                                aria-hidden="true"
+                                            />
+                                            <span>Keluar</span>
                                         </Link>
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
@@ -216,7 +284,7 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                     <Button
                                         variant="ghost"
                                         size="sm"
-                                        className="h-8 text-xs text-[#A1A1AA] hover:text-white"
+                                        className="h-9 px-3 text-xs font-medium text-[#A1A1AA] hover:text-white"
                                     >
                                         Masuk
                                     </Button>
@@ -224,7 +292,7 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                 <Link href="/register">
                                     <Button
                                         size="sm"
-                                        className="h-8 rounded-lg bg-[#E50914] px-3.5 text-xs font-medium text-white hover:bg-red-700"
+                                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                                     >
                                         Daftar
                                     </Button>
@@ -245,17 +313,16 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                         <div className="space-y-3">
                             <AppLogo />
                             <p className="text-xs leading-relaxed text-[#A1A1AA]">
-                                Platform pemesanan tiket bioskop modern dengan
-                                pengalaman sinematik premium, pemilihan kursi
-                                visual interaktif, dan e-ticket terintegrasi.
+                                Pemesanan tiket bioskop online dengan pemilihan
+                                kursi studio interaktif dan e-ticket QR terintegrasi.
                             </p>
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-semibold tracking-wider text-[#FAFAFA] uppercase">
-                                Film & Bioskop
+                            <h4 className="text-sm font-medium text-[#FAFAFA]">
+                                Film dan Bioskop
                             </h4>
-                            <ul className="mt-4 space-y-2 text-xs">
+                            <ul className="mt-4 space-y-2.5 text-xs">
                                 <li>
                                     <Link
                                         href="/movies?status=now_showing"
@@ -282,7 +349,7 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/"
+                                        href="/#lokasi-bioskop"
                                         className="text-[#A1A1AA] transition-colors hover:text-white"
                                     >
                                         Lokasi Bioskop
@@ -292,42 +359,60 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-semibold tracking-wider text-[#FAFAFA] uppercase">
-                                Layanan & Bantuan
+                            <h4 className="text-sm font-medium text-[#FAFAFA]">
+                                Akun Pelanggan
                             </h4>
-                            <ul className="mt-4 space-y-2 text-xs">
+                            <ul className="mt-4 space-y-2.5 text-xs">
                                 <li>
-                                    <span className="cursor-pointer text-[#A1A1AA] transition-colors hover:text-white">
-                                        Panduan Pembelian
-                                    </span>
+                                    <Link
+                                        href={auth.user ? '/my-tickets' : '/login'}
+                                        className="text-[#A1A1AA] transition-colors hover:text-white"
+                                    >
+                                        Tiket Bioskop Saya
+                                    </Link>
                                 </li>
                                 <li>
-                                    <span className="cursor-pointer text-[#A1A1AA] transition-colors hover:text-white">
-                                        Metode Pembayaran Sandbox
-                                    </span>
+                                    <Link
+                                        href={auth.user ? '/favorites' : '/login'}
+                                        className="text-[#A1A1AA] transition-colors hover:text-white"
+                                    >
+                                        Film Favorit
+                                    </Link>
                                 </li>
                                 <li>
-                                    <span className="cursor-pointer text-[#A1A1AA] transition-colors hover:text-white">
-                                        Kebijakan Pembatalan
-                                    </span>
+                                    <Link
+                                        href={auth.user ? '/dashboard' : '/login'}
+                                        className="text-[#A1A1AA] transition-colors hover:text-white"
+                                    >
+                                        Riwayat Pemesanan
+                                    </Link>
                                 </li>
                                 <li>
-                                    <span className="cursor-pointer text-[#A1A1AA] transition-colors hover:text-white">
-                                        Hubungi Layanan Pelanggan
-                                    </span>
+                                    <Link
+                                        href={
+                                            auth.user
+                                                ? '/settings/profile'
+                                                : '/register'
+                                        }
+                                        className="text-[#A1A1AA] transition-colors hover:text-white"
+                                    >
+                                        {auth.user
+                                            ? 'Pengaturan Profil'
+                                            : 'Buat Akun Baru'}
+                                    </Link>
                                 </li>
                             </ul>
                         </div>
 
                         <div>
-                            <h4 className="text-xs font-semibold tracking-wider text-[#FAFAFA] uppercase">
+                            <h4 className="text-sm font-medium text-[#FAFAFA]">
                                 Metode Pembayaran
                             </h4>
-                            <p className="mt-4 text-xs text-[#A1A1AA]">
-                                Mendukung QRIS (GoPay, OVO, Dana), BCA Virtual
-                                Account, Mandiri, BNI, dan Kartu Kredit.
+                            <p className="mt-4 text-xs leading-relaxed text-[#A1A1AA]">
+                                Mendukung QRIS, BCA Virtual Account, Mandiri,
+                                BNI, BRI, dan E-Wallet.
                             </p>
-                            <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                            <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[11px] tabular-nums">
                                 <span className="rounded border border-[#27272A] bg-[#18181B] px-2 py-0.5 text-zinc-300">
                                     QRIS
                                 </span>
@@ -335,18 +420,18 @@ export default function CinemaLayout({ children }: PropsWithChildren) {
                                     BCA VA
                                 </span>
                                 <span className="rounded border border-[#27272A] bg-[#18181B] px-2 py-0.5 text-zinc-300">
-                                    MANDIRI
+                                    Mandiri
                                 </span>
                                 <span className="rounded border border-[#27272A] bg-[#18181B] px-2 py-0.5 text-zinc-300">
-                                    GOPAY
+                                    GoPay
                                 </span>
                             </div>
                         </div>
                     </div>
 
                     <div className="mt-12 border-t border-[#27272A] pt-6 text-center text-xs text-[#71717A]">
-                        © {new Date().getFullYear()} CinePass Cinema. Seluruh
-                        Hak Cipta Dilindungi.
+                        © {new Date().getFullYear()} CinePass Cinema. Seluruh hak
+                        cipta dilindungi.
                     </div>
                 </div>
             </footer>

@@ -73,12 +73,12 @@ export default function AdminVouchersIndex({ vouchers }: Props) {
             <Head title="Manajemen Promo & Voucher - Admin" />
 
             <div className="space-y-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Manajemen Promo & Kupon Diskon
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Buat kode voucher promo potongan persentase maupun
                             nominal tunai.
                         </p>
@@ -86,107 +86,132 @@ export default function AdminVouchersIndex({ vouchers }: Props) {
 
                     <Button
                         onClick={() => setIsCreateOpen(true)}
-                        className="bg-blue-600 font-medium text-white hover:bg-blue-700"
+                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                     >
-                        <Plus className="mr-1.5 size-4" />
+                        <Plus className="mr-1.5 size-4" aria-hidden="true" />
                         Buat Voucher Baru
                     </Button>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {vouchers.data.map((v) => (
-                        <Card
-                            key={v.id}
-                            className="border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm"
-                        >
-                            <CardContent className="p-5">
-                                <div className="flex items-start justify-between">
-                                    <div className="flex items-center gap-2">
-                                        <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-2 text-red-500">
-                                            <Tag className="size-4" />
+                {vouchers.data.length === 0 ? (
+                    <div className="flex h-56 flex-col items-center justify-center rounded-xl border border-[#27272A] bg-[#111114] p-6 text-center">
+                        <Tag
+                            className="mb-2.5 size-8 text-[#71717A]"
+                            aria-hidden="true"
+                        />
+                        <h3 className="text-sm font-semibold text-white">
+                            Belum Ada Voucher Promo
+                        </h3>
+                        <p className="mt-1 text-xs text-[#71717A]">
+                            Buat kode promo pertama untuk menarik minat pembeli.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {vouchers.data.map((v) => (
+                            <Card
+                                key={v.id}
+                                className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none transition-colors hover:border-zinc-700"
+                            >
+                                <CardContent className="flex h-full flex-col justify-between p-5">
+                                    <div>
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="flex items-center gap-2">
+                                                <Tag
+                                                    className="size-4 shrink-0 text-[#E50914]"
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="font-mono text-base font-semibold tracking-wider text-white tabular-nums">
+                                                    {v.code}
+                                                </span>
+                                            </div>
+
+                                            <Badge
+                                                className={
+                                                    v.is_active
+                                                        ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
+                                                        : 'bg-zinc-800 text-zinc-400'
+                                                }
+                                            >
+                                                {v.is_active
+                                                    ? 'Aktif'
+                                                    : 'Nonaktif'}
+                                            </Badge>
                                         </div>
-                                        <span className="font-mono text-base font-bold tracking-wider text-white">
-                                            {v.code}
+
+                                        <div className="mt-4 space-y-2">
+                                            <h3 className="text-sm font-semibold text-zinc-200">
+                                                {v.title}
+                                            </h3>
+                                            {v.description && (
+                                                <p className="line-clamp-2 text-xs text-[#A1A1AA]">
+                                                    {v.description}
+                                                </p>
+                                            )}
+
+                                            <div className="space-y-1.5 rounded-lg border border-[#27272A] bg-[#111114] p-3 text-xs tabular-nums">
+                                                <div className="flex justify-between">
+                                                    <span className="text-[#71717A]">
+                                                        Nilai Diskon
+                                                    </span>
+                                                    <span className="font-mono font-semibold text-emerald-400">
+                                                        {v.discount_type ===
+                                                        'percentage'
+                                                            ? `${v.discount_value}%`
+                                                            : `Rp ${v.discount_value.toLocaleString('id-ID')}`}
+                                                    </span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span className="text-[#71717A]">
+                                                        Min. Transaksi
+                                                    </span>
+                                                    <span className="font-mono text-zinc-300">
+                                                        Rp{' '}
+                                                        {v.min_purchase.toLocaleString(
+                                                            'id-ID',
+                                                        )}
+                                                    </span>
+                                                </div>
+                                                <div className="flex justify-between">
+                                                    <span className="text-[#71717A]">
+                                                        Kuota Terpakai
+                                                    </span>
+                                                    <span className="font-mono font-medium text-white">
+                                                        {v.used_count} /{' '}
+                                                        {v.quota}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 flex items-center justify-between border-t border-[#27272A] pt-3">
+                                        <span className="font-mono text-xs text-[#71717A] tabular-nums">
+                                            Exp: {v.end_date.substring(0, 10)}
                                         </span>
+
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            aria-label={`Hapus voucher ${v.code}`}
+                                            onClick={() => handleDelete(v)}
+                                            className="size-8 text-red-400 hover:bg-red-950/40 hover:text-red-300"
+                                        >
+                                            <Trash2
+                                                className="size-3.5"
+                                                aria-hidden="true"
+                                            />
+                                        </Button>
                                     </div>
-
-                                    <Badge
-                                        className={
-                                            v.is_active
-                                                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
-                                                : 'bg-zinc-800 text-zinc-400'
-                                        }
-                                    >
-                                        {v.is_active ? 'Aktif' : 'Nonaktif'}
-                                    </Badge>
-                                </div>
-
-                                <div className="mt-4 space-y-2">
-                                    <h3 className="text-sm font-semibold text-zinc-200">
-                                        {v.title}
-                                    </h3>
-                                    {v.description && (
-                                        <p className="line-clamp-2 text-xs text-zinc-400">
-                                            {v.description}
-                                        </p>
-                                    )}
-
-                                    <div className="space-y-1.5 rounded-lg border border-zinc-800/60 bg-zinc-950/60 p-3 text-xs">
-                                        <div className="flex justify-between">
-                                            <span className="text-zinc-500">
-                                                Nilai Diskon:
-                                            </span>
-                                            <span className="font-semibold text-emerald-400">
-                                                {v.discount_type ===
-                                                'percentage'
-                                                    ? `${v.discount_value}%`
-                                                    : `Rp ${v.discount_value.toLocaleString('id-ID')}`}
-                                            </span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span className="text-zinc-500">
-                                                Min. Transaksi:
-                                            </span>
-                                            <span className="text-zinc-300">
-                                                Rp{' '}
-                                                {v.min_purchase.toLocaleString(
-                                                    'id-ID',
-                                                )}
-                                            </span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span className="text-zinc-500">
-                                                Kuota Terpakai:
-                                            </span>
-                                            <span className="font-medium text-white">
-                                                {v.used_count} / {v.quota}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3">
-                                    <span className="text-[11px] text-zinc-500">
-                                        Exp: {v.end_date.substring(0, 10)}
-                                    </span>
-
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => handleDelete(v)}
-                                        className="h-7 text-red-400 hover:text-red-300"
-                                    >
-                                        <Trash2 className="size-3.5" />
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                )}
 
                 {/* Create Modal */}
                 <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-                    <DialogContent className="border-zinc-800 bg-zinc-950 text-white sm:max-w-md">
+                    <DialogContent className="border-[#27272A] bg-[#111114] text-white sm:max-w-md">
                         <DialogHeader>
                             <DialogTitle>Buat Kode Voucher Baru</DialogTitle>
                             <DialogDescription className="text-zinc-400">
@@ -357,14 +382,14 @@ export default function AdminVouchersIndex({ vouchers }: Props) {
                                     type="button"
                                     variant="outline"
                                     onClick={() => setIsCreateOpen(false)}
-                                    className="border-zinc-800"
+                                    className="border-[#27272A] bg-[#18181B] text-zinc-200 hover:bg-[#222226]"
                                 >
                                     Batal
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-emerald-600 font-medium text-white hover:bg-emerald-700"
+                                    className="bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                                 >
                                     Simpan Voucher
                                 </Button>

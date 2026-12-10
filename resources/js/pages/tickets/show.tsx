@@ -49,28 +49,31 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                     {/* Top Action & Navigation */}
                     <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center print:hidden">
                         <div>
-                            <span className="mb-1 block text-[10px] font-medium tracking-wider text-zinc-400 uppercase">
+                            <span className="mb-1 block text-xs font-medium text-emerald-400">
                                 Pemesanan Berhasil
                             </span>
-                            <h1 className="text-xl font-bold text-white sm:text-2xl">
+                            <h1 className="text-xl font-semibold text-white sm:text-2xl">
                                 E-Ticket Bioskop Resmi
                             </h1>
-                            <p className="mt-0.5 text-xs text-[#71717A]">
+                            <p className="mt-1 text-xs text-[#71717A]">
                                 Kode Pemesanan:{' '}
-                                <span className="font-mono font-semibold text-white">
+                                <span className="font-mono font-semibold text-white tabular-nums">
                                     {booking.booking_code}
                                 </span>
                             </p>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                             <a
                                 href={`/tickets/${booking.booking_code}/pdf`}
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                <Button className="flex h-8.5 items-center gap-1.5 rounded-lg bg-blue-600 text-xs font-medium text-white hover:bg-blue-700">
-                                    <Download className="size-3.5" />
+                                <Button className="flex h-9 items-center gap-1.5 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]">
+                                    <Download
+                                        className="size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     Download PDF
                                 </Button>
                             </a>
@@ -78,9 +81,12 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                             <Button
                                 variant="outline"
                                 onClick={handlePrint}
-                                className="flex h-8.5 items-center gap-1.5 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:bg-zinc-800 hover:text-white"
+                                className="flex h-9 items-center gap-1.5 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226] hover:text-white"
                             >
-                                <Printer className="size-3.5" />
+                                <Printer
+                                    className="size-3.5"
+                                    aria-hidden="true"
+                                />
                                 Cetak
                             </Button>
                         </div>
@@ -122,29 +128,25 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                     {/* Header Brand */}
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                            <div className="flex h-6 w-6 items-center justify-center rounded bg-[#E50914] text-xs font-bold text-white">
-                                                C
-                                            </div>
-                                            <span className="text-xs font-bold tracking-wider text-white uppercase">
+                                            <span className="text-sm font-bold tracking-wider text-white">
                                                 {cinemaApp.name}
                                             </span>
                                         </div>
-                                        <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
+                                        <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
                                             {activeTicket.status === 'valid'
-                                                ? 'TIKET AKTIF'
-                                                : (activeTicket.status?.toUpperCase() ??
-                                                  'TIKET')}
+                                                ? 'Tiket Aktif'
+                                                : activeTicket.status ?? 'Tiket'}
                                         </span>
                                     </div>
 
                                     {/* Movie Title & Info */}
-                                    <div className="space-y-1">
+                                    <div className="space-y-1.5">
                                         <div className="flex items-center gap-2">
-                                            <span className="rounded border border-[#27272A] bg-[#111114] px-2 py-0.5 text-[10px] font-medium text-zinc-300">
+                                            <span className="rounded border border-[#27272A] bg-[#111114] px-2 py-0.5 text-[11px] font-medium text-zinc-300">
                                                 {booking.showtime?.movie
                                                     ?.rating_age ?? '13+'}
                                             </span>
-                                            <span className="text-xs text-[#71717A]">
+                                            <span className="text-xs text-[#71717A] tabular-nums">
                                                 {
                                                     booking.showtime?.movie
                                                         ?.duration_minutes
@@ -152,15 +154,15 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                                 Menit
                                             </span>
                                         </div>
-                                        <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                                        <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                                             {booking.showtime?.movie?.title}
                                         </h2>
                                     </div>
 
                                     {/* 2x2 Grid of details */}
-                                    <div className="grid grid-cols-2 gap-4 border-t border-[#27272A] pt-3 text-xs">
+                                    <div className="grid grid-cols-2 gap-4 border-t border-[#27272A] pt-4 text-xs">
                                         <div>
-                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                            <span className="block text-[11px] text-[#71717A]">
                                                 Bioskop
                                             </span>
                                             <span className="mt-0.5 block font-semibold text-white">
@@ -172,7 +174,7 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                         </div>
 
                                         <div>
-                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                            <span className="block text-[11px] text-[#71717A]">
                                                 Studio
                                             </span>
                                             <span className="mt-0.5 block font-semibold text-white">
@@ -190,19 +192,19 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                         </div>
 
                                         <div className="pt-1">
-                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                            <span className="block text-[11px] text-[#71717A]">
                                                 Tanggal Tayang
                                             </span>
-                                            <span className="mt-0.5 block font-semibold text-white">
+                                            <span className="mt-0.5 block font-semibold text-white tabular-nums">
                                                 {booking.showtime?.show_date}
                                             </span>
                                         </div>
 
                                         <div className="pt-1">
-                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                            <span className="block text-[11px] text-[#71717A]">
                                                 Waktu
                                             </span>
-                                            <span className="mt-0.5 block font-mono font-semibold text-white">
+                                            <span className="mt-0.5 block font-mono font-semibold text-white tabular-nums">
                                                 {booking.showtime?.start_time
                                                     ? booking.showtime.start_time.substring(
                                                           0,
@@ -222,16 +224,17 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                     </div>
 
                                     {/* Seat Indicator */}
-                                    <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] p-3.5">
+                                    <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] px-4 py-3">
                                         <div className="flex items-center gap-3">
-                                            <div className="rounded bg-zinc-800 p-2 text-zinc-300">
-                                                <Armchair className="size-5" />
-                                            </div>
+                                            <Armchair
+                                                className="size-5 text-zinc-400"
+                                                aria-hidden="true"
+                                            />
                                             <div>
-                                                <div className="text-[10px] font-medium text-[#71717A] uppercase">
+                                                <div className="text-[11px] text-[#71717A]">
                                                     Kursi
                                                 </div>
-                                                <div className="font-mono text-xl font-bold text-white">
+                                                <div className="font-mono text-xl font-semibold text-white tabular-nums">
                                                     {
                                                         activeTicket
                                                             .booking_seat?.seat
@@ -247,7 +250,7 @@ export default function TicketShowPage({ booking, cinemaApp }: Props) {
                                         </div>
 
                                         <div className="text-right">
-                                            <span className="text-xs font-medium text-zinc-400 uppercase">
+                                            <span className="text-xs font-medium text-zinc-400 capitalize">
                                                 {
                                                     activeTicket.booking_seat
                                                         ?.seat?.seat_type

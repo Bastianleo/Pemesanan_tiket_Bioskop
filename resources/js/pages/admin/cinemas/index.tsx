@@ -87,12 +87,12 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
             <Head title="Manajemen Bioskop - Admin" />
 
             <div className="space-y-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Manajemen Lokasi Bioskop
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Kelola cabang bioskop CinePass di berbagai kota dan
                             wilayah.
                         </p>
@@ -100,93 +100,128 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
 
                     <Button
                         onClick={openCreateModal}
-                        className="bg-blue-600 font-medium text-white hover:bg-blue-700"
+                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                     >
-                        <Plus className="mr-1.5 size-4" />
+                        <Plus className="mr-1.5 size-4" aria-hidden="true" />
                         Tambah Bioskop Baru
                     </Button>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {cinemas.data.map((c) => (
-                        <Card
-                            key={c.id}
-                            className="border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm"
-                        >
-                            <CardContent className="p-5">
-                                <div className="flex items-start justify-between">
-                                    <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-2.5 text-red-500">
-                                        <Building2 className="size-5" />
-                                    </div>
-                                    <Badge
-                                        className={
-                                            c.is_active
-                                                ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
-                                                : 'bg-zinc-800 text-zinc-400'
-                                        }
-                                    >
-                                        {c.is_active ? 'Aktif' : 'Nonaktif'}
-                                    </Badge>
-                                </div>
-
-                                <div className="mt-4">
-                                    <h3 className="text-base font-semibold text-white">
-                                        {c.name}
-                                    </h3>
-                                    <div className="mt-2 flex items-center gap-1.5 text-xs text-zinc-400">
-                                        <MapPin className="size-3.5 shrink-0 text-red-400" />
-                                        <span>{c.city}</span>
-                                    </div>
-                                    <p className="mt-1 line-clamp-2 text-xs text-zinc-500">
-                                        {c.address}
-                                    </p>
-                                    {c.phone && (
-                                        <div className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
-                                            <Phone className="size-3 shrink-0" />
-                                            <span>{c.phone}</span>
+                {cinemas.data.length === 0 ? (
+                    <div className="flex h-56 flex-col items-center justify-center rounded-xl border border-[#27272A] bg-[#111114] p-6 text-center">
+                        <Building2
+                            className="mb-2.5 size-8 text-[#71717A]"
+                            aria-hidden="true"
+                        />
+                        <h3 className="text-sm font-semibold text-white">
+                            Belum Ada Lokasi Bioskop
+                        </h3>
+                        <p className="mt-1 text-xs text-[#71717A]">
+                            Tambahkan cabang bioskop pertama Anda untuk mulai
+                            mengatur studio dan jadwal tayang.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {cinemas.data.map((c) => (
+                            <Card
+                                key={c.id}
+                                className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none transition-colors hover:border-zinc-700"
+                            >
+                                <CardContent className="flex h-full flex-col justify-between p-5">
+                                    <div>
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="flex items-center gap-2">
+                                                <Building2
+                                                    className="size-4 shrink-0 text-[#E50914]"
+                                                    aria-hidden="true"
+                                                />
+                                                <h3 className="text-base font-semibold text-white">
+                                                    {c.name}
+                                                </h3>
+                                            </div>
+                                            <Badge
+                                                className={
+                                                    c.is_active
+                                                        ? 'shrink-0 border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
+                                                        : 'shrink-0 bg-zinc-800 text-zinc-400'
+                                                }
+                                            >
+                                                {c.is_active
+                                                    ? 'Aktif'
+                                                    : 'Nonaktif'}
+                                            </Badge>
                                         </div>
-                                    )}
-                                </div>
 
-                                <div className="mt-5 flex items-center justify-between border-t border-zinc-800/80 pt-3">
-                                    <span className="text-xs font-medium text-zinc-400">
-                                        {c.studios_count} Studio Teater
-                                    </span>
-
-                                    <div className="flex gap-2">
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => openEditModal(c)}
-                                            className="h-8 text-zinc-400 hover:text-white"
-                                        >
-                                            <Edit className="size-3.5" />
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => handleDelete(c)}
-                                            className="h-8 text-red-400 hover:text-red-300"
-                                        >
-                                            <Trash2 className="size-3.5" />
-                                        </Button>
+                                        <div className="mt-3 flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+                                            <MapPin
+                                                className="size-3.5 shrink-0 text-[#71717A]"
+                                                aria-hidden="true"
+                                            />
+                                            <span>{c.city}</span>
+                                        </div>
+                                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#71717A]">
+                                            {c.address}
+                                        </p>
+                                        {c.phone && (
+                                            <div className="mt-1.5 flex items-center gap-1.5 text-xs text-[#71717A] tabular-nums">
+                                                <Phone
+                                                    className="size-3 shrink-0"
+                                                    aria-hidden="true"
+                                                />
+                                                <span>{c.phone}</span>
+                                            </div>
+                                        )}
                                     </div>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
+
+                                    <div className="mt-5 flex items-center justify-between border-t border-[#27272A] pt-3">
+                                        <span className="text-xs font-medium text-[#A1A1AA] tabular-nums">
+                                            {c.studios_count} Studio Teater
+                                        </span>
+
+                                        <div className="flex items-center gap-1">
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                aria-label={`Edit bioskop ${c.name}`}
+                                                onClick={() => openEditModal(c)}
+                                                className="size-8 text-[#A1A1AA] hover:bg-[#222226] hover:text-white"
+                                            >
+                                                <Edit
+                                                    className="size-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                aria-label={`Hapus bioskop ${c.name}`}
+                                                onClick={() => handleDelete(c)}
+                                                className="size-8 text-red-400 hover:bg-red-950/40 hover:text-red-300"
+                                            >
+                                                <Trash2
+                                                    className="size-3.5"
+                                                    aria-hidden="true"
+                                                />
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                )}
 
                 {/* Add / Edit Dialog */}
                 <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                    <DialogContent className="border-zinc-800 bg-zinc-950 text-white sm:max-w-md">
+                    <DialogContent className="border-[#27272A] bg-[#111114] text-white sm:max-w-md">
                         <DialogHeader>
                             <DialogTitle>
                                 {editingCinema
                                     ? 'Edit Bioskop'
                                     : 'Tambah Bioskop Baru'}
                             </DialogTitle>
-                            <DialogDescription className="text-zinc-400">
+                            <DialogDescription className="text-[#A1A1AA]">
                                 Masukkan nama cabang, kota, dan kontak
                                 operasional.
                             </DialogDescription>
@@ -207,7 +242,7 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
                                         setData('name', e.target.value)
                                     }
                                     placeholder="Contoh: CinePass Grand Mall"
-                                    className="border-zinc-800 bg-zinc-900"
+                                    className="border-[#27272A] bg-[#18181B]"
                                     required
                                 />
                             </div>
@@ -221,7 +256,7 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
                                         setData('city', e.target.value)
                                     }
                                     placeholder="Contoh: Jakarta Pusat"
-                                    className="border-zinc-800 bg-zinc-900"
+                                    className="border-[#27272A] bg-[#18181B]"
                                     required
                                 />
                             </div>
@@ -237,7 +272,7 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
                                         setData('address', e.target.value)
                                     }
                                     placeholder="Jl. Thamrin No. 1..."
-                                    className="border-zinc-800 bg-zinc-900"
+                                    className="border-[#27272A] bg-[#18181B]"
                                     required
                                 />
                             </div>
@@ -251,7 +286,7 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
                                         setData('phone', e.target.value)
                                     }
                                     placeholder="021-xxxxxx"
-                                    className="border-zinc-800 bg-zinc-900"
+                                    className="border-[#27272A] bg-[#18181B]"
                                 />
                             </div>
 
@@ -260,14 +295,14 @@ export default function AdminCinemasIndex({ cinemas }: Props) {
                                     type="button"
                                     variant="outline"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="border-zinc-800"
+                                    className="border-[#27272A] bg-[#18181B] text-zinc-200 hover:bg-[#222226]"
                                 >
                                     Batal
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-emerald-600 font-medium text-white hover:bg-emerald-700"
+                                    className="bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                                 >
                                     Simpan
                                 </Button>

@@ -86,26 +86,27 @@ export default function PaymentSimulatorPage({ payment, qrisDataUri }: Props) {
         <CinemaLayout>
             <Head title={`Simulator Pembayaran - ${payment.payment_code}`} />
 
-            <div className="min-h-screen bg-[#09090B] py-8 text-[#FAFAFA] lg:py-10">
+            <div className="min-h-dvh bg-[#09090B] py-8 text-[#FAFAFA] lg:py-10">
                 <div className="mx-auto max-w-2xl space-y-6 px-4 sm:px-6">
                     {/* Sandbox Banner */}
                     <div className="flex items-center justify-between gap-4 rounded-xl border border-[#27272A] bg-[#18181B] p-4">
                         <div className="flex items-center gap-3">
-                            <div className="shrink-0 rounded-lg border border-[#27272A] bg-[#111114] p-2 text-zinc-300">
-                                <Shield className="size-4" />
-                            </div>
+                            <Shield
+                                className="size-4 shrink-0 text-zinc-400"
+                                aria-hidden="true"
+                            />
                             <div>
                                 <h2 className="text-xs font-semibold text-white">
-                                    Simulasi Payment Gateway (Sandbox Mode)
+                                    Simulasi Payment Gateway
                                 </h2>
-                                <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
-                                    Mensimulasikan proses pembayaran secara aman
-                                    tanpa memotong saldo nyata.
+                                <p className="mt-0.5 text-xs text-[#A1A1AA]">
+                                    Menguji proses pembayaran tanpa memotong
+                                    saldo nyata.
                                 </p>
                             </div>
                         </div>
-                        <span className="rounded bg-zinc-800 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-300">
-                            SANDBOX
+                        <span className="shrink-0 rounded-md border border-[#27272A] bg-[#111114] px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-300">
+                            Sandbox
                         </span>
                     </div>
 
@@ -114,23 +115,23 @@ export default function PaymentSimulatorPage({ payment, qrisDataUri }: Props) {
                         {/* Header */}
                         <div className="flex flex-col justify-between gap-3 border-b border-[#27272A] p-5 sm:flex-row sm:items-center">
                             <div>
-                                <span className="mb-0.5 block text-[10px] font-medium tracking-wider text-[#71717A] uppercase">
+                                <span className="mb-1 block text-xs text-[#71717A]">
                                     Tagihan Pembayaran
                                 </span>
-                                <h1 className="text-base font-bold text-white sm:text-lg">
+                                <h1 className="text-base font-semibold text-white sm:text-lg">
                                     {payment.booking?.showtime?.movie?.title ??
                                         'Tiket Bioskop'}
                                 </h1>
-                                <p className="mt-0.5 font-mono text-[11px] text-[#71717A]">
-                                    No: {payment.payment_code}
+                                <p className="mt-0.5 font-mono text-xs text-[#71717A] tabular-nums">
+                                    No. {payment.payment_code}
                                 </p>
                             </div>
 
                             <div className="text-left sm:text-right">
-                                <div className="text-[10px] font-medium text-[#71717A] uppercase">
+                                <div className="text-xs text-[#71717A]">
                                     Total Bayar
                                 </div>
-                                <div className="font-mono text-xl font-bold text-white">
+                                <div className="font-mono text-xl font-semibold text-white tabular-nums">
                                     {formatRupiah(payment.amount)}
                                 </div>
                             </div>
@@ -140,10 +141,13 @@ export default function PaymentSimulatorPage({ payment, qrisDataUri }: Props) {
                             {/* Expiration Timer */}
                             <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] p-3 text-xs">
                                 <div className="flex items-center gap-2 text-[#A1A1AA]">
-                                    <Clock className="size-3.5 text-zinc-400" />
-                                    <span>Batas waktu pembayaran:</span>
+                                    <Clock
+                                        className="size-4 text-zinc-400"
+                                        aria-hidden="true"
+                                    />
+                                    <span>Batas waktu pembayaran</span>
                                 </div>
-                                <span className="font-mono font-bold text-white">
+                                <span className="font-mono text-sm font-semibold text-white tabular-nums">
                                     {formatTimer(remaining)}
                                 </span>
                             </div>
@@ -297,7 +301,7 @@ export default function PaymentSimulatorPage({ payment, qrisDataUri }: Props) {
 
                             {/* Action Simulation Box */}
                             <div className="space-y-3 border-t border-[#27272A] pt-4">
-                                <div className="text-center text-[11px] font-medium tracking-wider text-[#71717A] uppercase">
+                                <div className="text-center text-xs font-medium text-[#71717A]">
                                     Aksi Simulasi Sandbox
                                 </div>
 
@@ -305,28 +309,37 @@ export default function PaymentSimulatorPage({ payment, qrisDataUri }: Props) {
                                     <Button
                                         onClick={() => handleAction('success')}
                                         disabled={isSubmitting}
-                                        className="h-9 rounded-lg bg-emerald-600 text-xs font-medium text-white hover:bg-emerald-700"
+                                        className="h-10 rounded-lg bg-emerald-600 text-xs font-medium text-white hover:bg-emerald-700"
                                     >
-                                        <CheckCircle2 className="mr-1.5 size-3.5" />
+                                        <CheckCircle2
+                                            className="mr-1.5 size-4"
+                                            aria-hidden="true"
+                                        />
                                         Sukses
                                     </Button>
 
                                     <Button
                                         onClick={() => handleAction('failed')}
                                         disabled={isSubmitting}
-                                        className="h-9 rounded-lg bg-red-600 text-xs font-medium text-white hover:bg-red-700"
+                                        className="h-10 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]"
                                     >
-                                        <XCircle className="mr-1.5 size-3.5" />
+                                        <XCircle
+                                            className="mr-1.5 size-4"
+                                            aria-hidden="true"
+                                        />
                                         Gagal
                                     </Button>
 
                                     <Button
                                         onClick={() => handleAction('expired')}
                                         disabled={isSubmitting}
-                                        className="h-9 rounded-lg bg-amber-600 text-xs font-medium text-white hover:bg-amber-700"
+                                        className="h-10 rounded-lg border border-[#27272A] bg-[#222226] text-xs font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white"
                                     >
-                                        <Clock className="mr-1.5 size-3.5" />
-                                        Kadaluarsa
+                                        <Clock
+                                            className="mr-1.5 size-4"
+                                            aria-hidden="true"
+                                        />
+                                        Kedaluwarsa
                                     </Button>
                                 </div>
                             </div>

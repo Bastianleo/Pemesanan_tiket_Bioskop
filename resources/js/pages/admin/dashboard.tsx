@@ -3,13 +3,10 @@ import {
     Activity,
     ArrowUpRight,
     Calendar,
-    Clapperboard,
     DollarSign,
     Film,
-    Sparkles,
+    QrCode,
     Ticket,
-    TrendingUp,
-    Users,
 } from 'lucide-react';
 import {
     Area,
@@ -171,15 +168,18 @@ export default function AdminDashboard({
 
                     <div className="flex items-center gap-2">
                         <Link href="/admin/scanner">
-                            <Button className="h-8.5 rounded-lg bg-blue-600 text-xs font-medium text-white hover:bg-blue-700">
-                                <Sparkles className="mr-1.5 size-3.5" />
+                            <Button className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]">
+                                <QrCode
+                                    className="mr-1.5 size-3.5"
+                                    aria-hidden="true"
+                                />
                                 Scanner Pintu Masuk
                             </Button>
                         </Link>
                     </div>
                 </div>
 
-                {/* Key Metrics Grid */}
+                {/* Key Metrics Grid (No boxed icons) */}
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     {metricCards.map((card, idx) => {
                         const Icon = card.icon;
@@ -189,15 +189,16 @@ export default function AdminDashboard({
                                 className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none"
                             >
                                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardTitle className="text-xs font-medium tracking-wider text-[#71717A] uppercase">
+                                    <CardTitle className="text-xs font-medium text-[#A1A1AA]">
                                         {card.title}
                                     </CardTitle>
-                                    <div className="rounded-lg border border-[#27272A] bg-[#111114] p-1.5 text-zinc-400">
-                                        <Icon className="size-4" />
-                                    </div>
+                                    <Icon
+                                        className="size-4 text-[#71717A]"
+                                        aria-hidden="true"
+                                    />
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="font-mono text-xl font-bold tracking-tight text-white sm:text-2xl">
+                                    <div className="font-mono text-xl font-semibold tracking-tight text-white tabular-nums sm:text-2xl">
                                         {card.value}
                                     </div>
                                     <p className="mt-1 text-xs text-[#71717A]">
@@ -388,7 +389,7 @@ export default function AdminDashboard({
                     <CardContent>
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs text-[#A1A1AA]">
-                                <thead className="border-b border-[#27272A] text-[11px] text-[#71717A] uppercase">
+                                <thead className="border-b border-[#27272A] text-xs font-medium text-[#71717A]">
                                     <tr>
                                         <th className="px-3 py-2.5">
                                             Kode Booking
@@ -397,7 +398,7 @@ export default function AdminDashboard({
                                             Pelanggan
                                         </th>
                                         <th className="px-3 py-2.5">
-                                            Film & Bioskop
+                                            Film dan Bioskop
                                         </th>
                                         <th className="px-3 py-2.5">Studio</th>
                                         <th className="px-3 py-2.5">Total</th>

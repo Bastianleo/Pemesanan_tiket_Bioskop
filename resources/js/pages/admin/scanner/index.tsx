@@ -155,28 +155,31 @@ export default function AdminTicketScanner({
 
                 <div className="grid gap-6 lg:grid-cols-2">
                     {/* Camera Scanner Card */}
-                    <Card className="border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm">
+                    <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-base text-white">
-                                <Camera className="size-4.5 text-red-500" />
+                                <Camera
+                                    className="size-4 text-[#E50914]"
+                                    aria-hidden="true"
+                                />
                                 Kamera Pemindai Aktif
                             </CardTitle>
-                            <CardDescription className="text-zinc-400">
+                            <CardDescription className="text-[#A1A1AA]">
                                 Arahkan kode QR tiket penonton tepat ke area
                                 kamera di bawah ini.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 p-2">
+                            <div className="overflow-hidden rounded-xl border border-[#27272A] bg-[#111114] p-2">
                                 <div
                                     id="reader"
                                     className="w-full text-zinc-300"
                                 />
                             </div>
 
-                            <div className="mt-4 border-t border-zinc-800/80 pt-4">
-                                <div className="mb-2 text-xs font-semibold text-zinc-400">
-                                    Atau Masukkan Kode Tiket / Token Manual:
+                            <div className="mt-4 border-t border-[#27272A] pt-4">
+                                <div className="mb-2 text-xs font-medium text-[#A1A1AA]">
+                                    Atau masukkan kode tiket / token manual
                                 </div>
                                 <form
                                     onSubmit={(e) => {
@@ -186,21 +189,24 @@ export default function AdminTicketScanner({
                                     className="flex gap-2"
                                 >
                                     <Input
-                                        placeholder="Contoh: TCK-A04-X89K atau token..."
+                                        placeholder="Contoh: TCK-A04-X89K"
                                         value={tokenInput}
                                         onChange={(e) =>
                                             setTokenInput(e.target.value)
                                         }
-                                        className="border-zinc-800 bg-zinc-950 font-mono text-xs uppercase"
+                                        className="border-[#27272A] bg-[#111114] font-mono text-xs uppercase"
                                     />
                                     <Button
                                         type="submit"
                                         disabled={
                                             isVerifying || !tokenInput.trim()
                                         }
-                                        className="shrink-0 bg-blue-600 font-medium text-white hover:bg-blue-700"
+                                        className="shrink-0 bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                                     >
-                                        <Search className="mr-1.5 size-3.5" />
+                                        <Search
+                                            className="mr-1.5 size-3.5"
+                                            aria-hidden="true"
+                                        />
                                         Verifikasi
                                     </Button>
                                 </form>
@@ -209,20 +215,26 @@ export default function AdminTicketScanner({
                     </Card>
 
                     {/* Verification Result Card */}
-                    <Card className="border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm">
+                    <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                         <CardHeader>
                             <CardTitle className="flex items-center gap-2 text-base text-white">
-                                <TicketIcon className="size-4.5 text-amber-400" />
+                                <TicketIcon
+                                    className="size-4 text-amber-400"
+                                    aria-hidden="true"
+                                />
                                 Hasil Validasi Pintu Studio
                             </CardTitle>
-                            <CardDescription className="text-zinc-400">
+                            <CardDescription className="text-[#A1A1AA]">
                                 Status kepemilikan dan keabsahan kursi penonton.
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
                             {!scanResult ? (
-                                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 p-6 text-center text-zinc-500">
-                                    <QrCode className="mb-3 size-12 animate-pulse text-zinc-600" />
+                                <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-[#27272A] p-6 text-center text-[#71717A]">
+                                    <QrCode
+                                        className="mb-3 size-12 text-zinc-600"
+                                        aria-hidden="true"
+                                    />
                                     <div className="text-sm font-medium text-zinc-400">
                                         Belum ada pemindaian
                                     </div>

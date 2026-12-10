@@ -95,40 +95,43 @@ export default function AdminMoviesIndex({ movies, genres, filters }: Props) {
 
             <div className="space-y-6">
                 {/* Header */}
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Manajemen Katalog Film
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Kelola judul film, status tayang, poster, durasi,
                             dan trailer.
                         </p>
                     </div>
 
                     <Link href="/admin/movies/create">
-                        <Button className="bg-red-600 text-white shadow-lg shadow-red-900/30 hover:bg-red-700">
-                            <Plus className="mr-1.5 size-4" />
+                        <Button className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]">
+                            <Plus className="mr-1.5 size-4" aria-hidden="true" />
                             Tambah Film Baru
                         </Button>
                     </Link>
                 </div>
 
                 {/* Filters */}
-                <Card className="border-zinc-800/80 bg-zinc-900/40">
+                <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                     <CardContent className="pt-6">
                         <div className="grid gap-4 sm:grid-cols-3">
                             <div className="relative">
-                                <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-zinc-500" />
+                                <Search
+                                    className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#71717A]"
+                                    aria-hidden="true"
+                                />
                                 <Input
-                                    placeholder="Cari judul film atau sutradara..."
+                                    placeholder="Cari judul film atau sutradara"
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
                                     onKeyDown={(e) =>
                                         e.key === 'Enter' &&
                                         handleFilter(search)
                                     }
-                                    className="border-zinc-800 bg-zinc-950/60 pl-9 text-zinc-200"
+                                    className="border-[#27272A] bg-[#111114] pl-9 text-zinc-200"
                                 />
                             </div>
 
@@ -139,10 +142,10 @@ export default function AdminMoviesIndex({ movies, genres, filters }: Props) {
                                     handleFilter(undefined, val);
                                 }}
                             >
-                                <SelectTrigger className="border-zinc-800 bg-zinc-950/60 text-zinc-200">
+                                <SelectTrigger className="border-[#27272A] bg-[#111114] text-zinc-200">
                                     <SelectValue placeholder="Pilih Status" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-800 bg-zinc-900 text-zinc-200">
+                                <SelectContent className="border-[#27272A] bg-[#18181B] text-zinc-200">
                                     <SelectItem value="all">
                                         Semua Status
                                     </SelectItem>
@@ -165,10 +168,10 @@ export default function AdminMoviesIndex({ movies, genres, filters }: Props) {
                                     handleFilter(undefined, undefined, val);
                                 }}
                             >
-                                <SelectTrigger className="border-zinc-800 bg-zinc-950/60 text-zinc-200">
+                                <SelectTrigger className="border-[#27272A] bg-[#111114] text-zinc-200">
                                     <SelectValue placeholder="Filter Genre" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-800 bg-zinc-900 text-zinc-200">
+                                <SelectContent className="border-[#27272A] bg-[#18181B] text-zinc-200">
                                     <SelectItem value="all">
                                         Semua Genre
                                     </SelectItem>
@@ -187,11 +190,11 @@ export default function AdminMoviesIndex({ movies, genres, filters }: Props) {
                 </Card>
 
                 {/* Table */}
-                <Card className="border-zinc-800/80 bg-zinc-900/40">
+                <Card className="overflow-hidden rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                     <CardContent className="p-0">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-sm text-zinc-300">
-                                <thead className="border-b border-zinc-800 text-xs text-zinc-500 uppercase">
+                                <thead className="border-b border-[#27272A] bg-[#111114] text-xs font-medium text-[#71717A]">
                                     <tr>
                                         <th className="px-4 py-3">Film</th>
                                         <th className="px-4 py-3">Genre</th>

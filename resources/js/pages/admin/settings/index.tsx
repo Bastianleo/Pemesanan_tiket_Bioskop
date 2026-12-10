@@ -217,9 +217,9 @@ export default function AdminSettingsIndex({ settings }: Props) {
                         <Button
                             type="submit"
                             disabled={processing}
-                            className="bg-emerald-600 font-medium text-white hover:bg-emerald-700"
+                            className="bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                         >
-                            <Save className="mr-2 size-4" />
+                            <Save className="mr-2 size-4" aria-hidden="true" />
                             Simpan Pengaturan
                         </Button>
                     </div>

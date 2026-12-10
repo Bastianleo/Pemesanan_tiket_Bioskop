@@ -223,7 +223,7 @@ export default function SeatPicker({
 
         if (subtotal < found.min_purchase) {
             setVoucherError(
-                `Minimal pembelian untuk promo ini adalah ${formatCurrency(found.min_purchase)}`,
+                `Minimal pembelian untuk promo ini adalah ${formatCurrency(found.min_purchase)}.`,
             );
             return;
         }
@@ -231,7 +231,7 @@ export default function SeatPicker({
         setAppliedVoucher(found);
         setVoucherInput(found.code);
         setData('voucher_code', found.code);
-        toast.success(`Kode promo ${found.code} berhasil diterapkan!`);
+        toast.success(`Kode promo ${found.code} diterapkan.`);
     };
 
     const handleRemoveVoucher = () => {
@@ -263,18 +263,19 @@ export default function SeatPicker({
                         <Link href={`/movies/${showtime.movie.slug}`}>
                             <Button
                                 variant="outline"
-                                size="sm"
-                                className="h-8.5 w-8.5 rounded-lg border-[#27272A] bg-[#18181B] p-0 text-zinc-300 hover:text-white"
+                                size="icon"
+                                aria-label="Kembali ke detail film"
+                                className="size-9 rounded-lg border-[#27272A] bg-[#18181B] text-zinc-300 hover:border-zinc-700 hover:bg-[#222226] hover:text-white"
                             >
-                                <ArrowLeft className="size-4" />
+                                <ArrowLeft className="size-4" aria-hidden="true" />
                             </Button>
                         </Link>
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                                     {showtime.movie.title}
                                 </h1>
-                                <span className="rounded bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-300">
+                                <span className="rounded-md border border-[#27272A] bg-[#18181B] px-2 py-0.5 text-xs font-medium text-zinc-300">
                                     {(
                                         showtime.studio.studio_type ||
                                         showtime.studio.type ||
@@ -282,12 +283,12 @@ export default function SeatPicker({
                                     ).toUpperCase()}
                                 </span>
                             </div>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
                                 <span>{showtime.studio.cinema.name}</span>
-                                <span>•</span>
+                                <span aria-hidden="true">•</span>
                                 <span>{showtime.studio.name}</span>
-                                <span>•</span>
-                                <span className="text-zinc-200">
+                                <span aria-hidden="true">•</span>
+                                <span className="font-mono text-zinc-200 tabular-nums">
                                     {showtime.show_date
                                         ? new Date(
                                               showtime.show_date,
@@ -305,13 +306,16 @@ export default function SeatPicker({
 
                     <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
                         {isPolling && (
-                            <span className="flex items-center gap-1 text-[11px] text-[#71717A]">
-                                <RefreshCw className="size-3 animate-spin text-zinc-400" />
-                                Memperbarui...
+                            <span className="flex items-center gap-1.5 text-xs text-[#71717A]">
+                                <RefreshCw
+                                    className="size-3.5 animate-spin text-zinc-400"
+                                    aria-hidden="true"
+                                />
+                                Memperbarui
                             </span>
                         )}
-                        <span className="rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1 text-zinc-300">
-                            Maks. {config.max_seats} Kursi
+                        <span className="rounded-lg border border-[#27272A] bg-[#18181B] px-3 py-1.5 font-mono text-xs text-zinc-300 tabular-nums">
+                            Maks. {config.max_seats} kursi
                         </span>
                     </div>
                 </div>
@@ -328,33 +332,33 @@ export default function SeatPicker({
                     </div>
                 )}
 
-                {/* Legend Bar - Minimalist */}
-                <div className="flex flex-wrap items-center justify-center gap-6 rounded-xl border border-[#27272A] bg-[#111114] p-3 text-xs">
-                    {/* Tersedia: Abu-abu / border */}
+                {/* Legend Bar */}
+                <div className="flex flex-wrap items-center justify-center gap-6 rounded-xl border border-[#27272A] bg-[#111114] px-4 py-3 text-xs">
+                    {/* Tersedia */}
                     <div className="flex items-center gap-2">
-                        <div className="h-4.5 w-4.5 rounded border border-zinc-700 bg-[#18181B]" />
+                        <div className="size-4 rounded border border-zinc-700 bg-[#18181B]" />
                         <span className="text-[#A1A1AA]">Tersedia</span>
                     </div>
 
-                    {/* Dipilih: Merah */}
+                    {/* Pilihan Anda */}
                     <div className="flex items-center gap-2">
-                        <div className="h-4.5 w-4.5 rounded bg-[#E50914]" />
+                        <div className="size-4 rounded bg-[#E50914]" />
                         <span className="font-medium text-[#FAFAFA]">
                             Pilihan Anda
                         </span>
                     </div>
 
-                    {/* VIP: Gold/Amber tint */}
+                    {/* VIP */}
                     <div className="flex items-center gap-2">
-                        <div className="flex h-4.5 w-4.5 items-center justify-center rounded border border-amber-500/50 bg-amber-950/30 text-[8px] font-semibold text-amber-300">
-                            VIP
+                        <div className="flex size-4 items-center justify-center rounded border border-amber-500/50 bg-amber-950/30 text-[8px] font-semibold text-amber-300">
+                            V
                         </div>
                         <span className="text-[#A1A1AA]">VIP (+25%)</span>
                     </div>
 
                     {/* Terisi / Locked */}
                     <div className="flex items-center gap-2">
-                        <div className="flex h-4.5 w-4.5 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-[9px] text-zinc-600">
+                        <div className="flex size-4 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-[9px] text-zinc-600">
                             ✕
                         </div>
                         <span className="text-[#71717A]">Terisi</span>
@@ -365,11 +369,11 @@ export default function SeatPicker({
                     {/* Cinema Screen & Interactive Seats Grid (2 Columns) */}
                     <div className="space-y-6 lg:col-span-2">
                         <Card className="overflow-hidden rounded-xl border-[#27272A] bg-[#111114] shadow-none">
-                            <CardContent className="overflow-x-auto pt-8 pb-12">
+                            <CardContent className="overflow-x-auto px-4 pt-8 pb-12 sm:px-6">
                                 {/* Curved Cinema Screen */}
                                 <div className="mx-auto mb-10 w-3/4 max-w-md text-center">
-                                    <div className="h-1 w-full rounded-full bg-zinc-600" />
-                                    <div className="mt-2 text-[10px] font-semibold tracking-widest text-[#71717A] uppercase">
+                                    <div className="h-1.5 w-full rounded-full bg-zinc-600" />
+                                    <div className="mt-2 text-xs font-medium text-[#71717A]">
                                         Layar Bioskop
                                     </div>
                                 </div>
@@ -381,11 +385,11 @@ export default function SeatPicker({
                                             key={rowLabel}
                                             className="flex items-center gap-3"
                                         >
-                                            <span className="w-5 text-right font-mono text-xs font-semibold text-[#71717A]">
+                                            <span className="w-5 text-right font-mono text-xs font-medium text-[#71717A]">
                                                 {rowLabel}
                                             </span>
 
-                                            <div className="flex items-center gap-1.5">
+                                            <div className="flex items-center gap-1.5 sm:gap-2">
                                                 {seatRows[rowLabel].map(
                                                     (seat) => {
                                                         const isSelected =
@@ -407,22 +411,18 @@ export default function SeatPicker({
 
                                                         let seatClass = '';
                                                         if (isSelected) {
-                                                            // Pilihan Anda: Merah
                                                             seatClass =
-                                                                'bg-[#E50914] text-white font-bold border-transparent';
+                                                                'bg-[#E50914] text-white font-semibold border-transparent';
                                                         } else if (
                                                             isBooked ||
                                                             isUnavailable
                                                         ) {
-                                                            // Terisi / Dikunci
                                                             seatClass =
-                                                                'border border-[#27272A] bg-zinc-900/60 text-zinc-700 cursor-not-allowed';
+                                                                'border border-[#27272A] bg-zinc-900/60 text-zinc-700';
                                                         } else if (isVip) {
-                                                            // VIP: Amber accent
                                                             seatClass =
                                                                 'border border-amber-500/50 bg-amber-950/20 text-amber-300 hover:border-amber-400';
                                                         } else {
-                                                            // Tersedia
                                                             seatClass =
                                                                 'border border-[#27272A] bg-[#18181B] text-zinc-300 hover:border-zinc-500 hover:text-white';
                                                         }
@@ -431,6 +431,10 @@ export default function SeatPicker({
                                                             <button
                                                                 key={seat.id}
                                                                 type="button"
+                                                                aria-pressed={
+                                                                    isSelected
+                                                                }
+                                                                aria-label={`Kursi ${rowLabel}${seat.seat_number}${isVip ? ' VIP' : ''}, ${isBooked || isUnavailable ? 'sudah terisi' : formatCurrency(seat.price)}`}
                                                                 disabled={
                                                                     isBooked ||
                                                                     isUnavailable
@@ -440,8 +444,8 @@ export default function SeatPicker({
                                                                         seat,
                                                                     )
                                                                 }
-                                                                className={`flex h-7.5 w-7.5 items-center justify-center rounded text-[11px] font-medium transition-colors ${seatClass}`}
-                                                                title={`Kursi ${rowLabel}${seat.seat_number} - Rp ${seat.price.toLocaleString('id-ID')} (${isBooked ? 'Sudah Dipesan' : 'Tersedia'})`}
+                                                                className={`flex size-8 items-center justify-center rounded-md font-mono text-xs tabular-nums transition-colors sm:size-9 ${seatClass}`}
+                                                                title={`Kursi ${rowLabel}${seat.seat_number} - ${formatCurrency(seat.price)} (${isBooked ? 'Sudah Dipesan' : 'Tersedia'})`}
                                                             >
                                                                 {isBooked
                                                                     ? '✕'
@@ -452,7 +456,7 @@ export default function SeatPicker({
                                                 )}
                                             </div>
 
-                                            <span className="w-5 text-left font-mono text-xs font-semibold text-[#71717A]">
+                                            <span className="w-5 text-left font-mono text-xs font-medium text-[#71717A]">
                                                 {rowLabel}
                                             </span>
                                         </div>
@@ -595,11 +599,11 @@ export default function SeatPicker({
 
                                             {/* Quick Click Available Vouchers */}
                                             {availableVouchers.length > 0 && (
-                                                <div className="space-y-1 pt-0.5">
-                                                    <div className="text-[10px] tracking-wider text-zinc-500 uppercase">
-                                                        Pilih Promo:
+                                                <div className="space-y-1.5 pt-1">
+                                                    <div className="text-xs text-zinc-500">
+                                                        Pilih promo:
                                                     </div>
-                                                    <div className="flex flex-wrap gap-1">
+                                                    <div className="flex flex-wrap gap-1.5">
                                                         {availableVouchers.map(
                                                             (v) => (
                                                                 <button
@@ -610,7 +614,7 @@ export default function SeatPicker({
                                                                             v.code,
                                                                         )
                                                                     }
-                                                                    className="rounded border border-dashed border-[#27272A] bg-[#111114] px-2 py-0.5 text-[10px] text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
+                                                                    className="rounded-md border border-dashed border-[#27272A] bg-[#111114] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-zinc-500 hover:text-white"
                                                                 >
                                                                     {v.code}
                                                                 </button>
@@ -624,16 +628,16 @@ export default function SeatPicker({
                                 </div>
 
                                 {/* Price Breakdown */}
-                                <div className="space-y-2 rounded-lg border border-[#27272A] bg-[#111114] p-3.5 text-xs">
+                                <div className="space-y-2 rounded-lg border border-[#27272A] bg-[#111114] p-3.5 text-xs tabular-nums">
                                     <div className="flex justify-between text-[#A1A1AA]">
-                                        <span>Subtotal Tiket:</span>
-                                        <span className="font-medium text-white">
+                                        <span>Subtotal Tiket</span>
+                                        <span className="font-mono font-medium text-white">
                                             {formatCurrency(subtotal)}
                                         </span>
                                     </div>
                                     <div className="flex justify-between text-[#A1A1AA]">
-                                        <span>Biaya Layanan:</span>
-                                        <span className="font-medium text-white">
+                                        <span>Biaya Layanan</span>
+                                        <span className="font-mono font-medium text-white">
                                             {selectedSeatIds.length > 0
                                                 ? formatCurrency(
                                                       config.service_fee,
@@ -644,17 +648,16 @@ export default function SeatPicker({
                                     {discount > 0 && (
                                         <div className="flex justify-between font-medium text-emerald-400">
                                             <span>
-                                                Diskon Promo (
-                                                {appliedVoucher?.code}):
+                                                Diskon ({appliedVoucher?.code})
                                             </span>
-                                            <span>
+                                            <span className="font-mono">
                                                 -{formatCurrency(discount)}
                                             </span>
                                         </div>
                                     )}
                                     <div className="flex justify-between border-t border-[#27272A] pt-2.5 text-sm font-semibold text-white">
-                                        <span>Total:</span>
-                                        <span className="font-bold text-white">
+                                        <span>Total</span>
+                                        <span className="font-mono text-white">
                                             {formatCurrency(totalAmount)}
                                         </span>
                                     </div>
@@ -667,19 +670,25 @@ export default function SeatPicker({
                                             selectedSeatIds.length === 0 ||
                                             processing
                                         }
-                                        className="h-10 w-full rounded-lg bg-[#E50914] text-sm font-medium text-white hover:bg-red-700"
+                                        className="h-10 w-full rounded-lg bg-[#E50914] text-sm font-medium text-white hover:bg-[#C10711]"
                                     >
-                                        <ShieldCheck className="mr-1.5 size-4" />
+                                        <ShieldCheck
+                                            className="mr-1.5 size-4"
+                                            aria-hidden="true"
+                                        />
                                         Lanjutkan ke Pembayaran{' '}
                                         {totalAmount > 0 &&
                                             `• ${formatCurrency(totalAmount)}`}
                                     </Button>
 
                                     <div className="flex items-center justify-center gap-1.5 text-center text-[11px] text-[#71717A]">
-                                        <Info className="size-3 shrink-0 text-[#71717A]" />
+                                        <Info
+                                            className="size-3.5 shrink-0 text-[#71717A]"
+                                            aria-hidden="true"
+                                        />
                                         <span>
-                                            Pencegahan double-booking aktif
-                                            secara otomatis.
+                                            Kursi terkunci otomatis saat Anda
+                                            lanjut ke checkout.
                                         </span>
                                     </div>
                                 </div>

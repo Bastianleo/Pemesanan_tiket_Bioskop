@@ -1,11 +1,10 @@
 import { Link } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Clock, Play, Ticket } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, Film, Play, Ticket } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
-    DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
 import type { Movie } from '@/types';
@@ -54,11 +53,12 @@ export default function HeroSlider({ movies }: Props) {
                 <img
                     src={currentMovie.banner_path || currentMovie.poster_path}
                     alt={currentMovie.title}
-                    className="h-full w-full scale-100 object-cover object-center brightness-[0.4] filter transition-all duration-700"
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-center brightness-[0.4] transition-opacity duration-500"
                 />
                 {/* Cinema Gradient overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/60 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/60 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-transparent" />
             </div>
 
             {/* Content Container */}
@@ -138,8 +138,10 @@ export default function HeroSlider({ movies }: Props) {
                 {movies.length > 1 && (
                     <div className="absolute right-4 bottom-8 flex items-center gap-3 sm:right-8">
                         <Button
+                            type="button"
                             variant="outline"
                             size="icon"
+                            aria-label="Film sebelumnya"
                             onClick={() =>
                                 setCurrentIndex(
                                     (prev) =>
@@ -147,18 +149,22 @@ export default function HeroSlider({ movies }: Props) {
                                         movies.length,
                                 )
                             }
-                            className="size-8 rounded-lg border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                            className="size-9 rounded-lg border-[#27272A] bg-[#18181B]/90 text-zinc-300 hover:bg-[#222226] hover:text-white"
                         >
-                            <ChevronLeft className="size-4" />
+                            <ChevronLeft className="size-4" aria-hidden="true" />
                         </Button>
 
-                        <div className="flex gap-1.5">
-                            {movies.map((_, idx) => (
+                        <div className="flex items-center gap-1.5">
+                            {movies.map((m, idx) => (
                                 <button
-                                    key={idx}
+                                    key={m.id}
                                     type="button"
+                                    aria-label={`Tampilkan slide ${idx + 1}: ${m.title}`}
+                                    aria-current={
+                                        currentIndex === idx ? 'true' : undefined
+                                    }
                                     onClick={() => setCurrentIndex(idx)}
-                                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                                    className={`h-1.5 rounded-full transition-colors duration-200 ${
                                         currentIndex === idx
                                             ? 'w-6 bg-[#E50914]'
                                             : 'w-2 bg-zinc-700 hover:bg-zinc-500'
@@ -168,42 +174,87 @@ export default function HeroSlider({ movies }: Props) {
                         </div>
 
                         <Button
+                            type="button"
                             variant="outline"
                             size="icon"
+                            aria-label="Film berikutnya"
                             onClick={() =>
                                 setCurrentIndex(
                                     (prev) => (prev + 1) % movies.length,
                                 )
                             }
-                            className="size-8 rounded-lg border-zinc-800 bg-zinc-900/80 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                            className="size-9 rounded-lg border-[#27272A] bg-[#18181B]/90 text-zinc-300 hover:bg-[#222226] hover:text-white"
                         >
-                            <ChevronRight className="size-4" />
+                            <ChevronRight
+                                className="size-4"
+                                aria-hidden="true"
+                            />
                         </Button>
                     </div>
                 )}
             </div>
 
-            {/* Trailer Modal */}
+            {/* Cinematic Theater Trailer Modal */}
             {trailerUrl && (
                 <Dialog
                     open={!!trailerUrl}
                     onOpenChange={() => setTrailerUrl(null)}
                 >
-                    <DialogContent className="overflow-hidden border-[#27272A] bg-[#111114] p-0 sm:max-w-3xl">
-                        <DialogHeader className="p-4 pb-0">
-                            <DialogTitle className="flex items-center gap-2 text-sm font-semibold text-white">
-                                <Play className="size-4 fill-current text-[#E50914]" />
-                                Trailer: {currentMovie.title}
-                            </DialogTitle>
-                        </DialogHeader>
-                        <div className="aspect-video w-full p-4 pt-2">
+                    <DialogContent className="overflow-hidden rounded-2xl border-[#27272A] bg-[#0E0E11] p-0 sm:max-w-4xl lg:max-w-5xl">
+                        <div className="flex items-center justify-between border-b border-[#27272A] bg-[#141418] px-5 py-3.5 pr-14">
+                            <div className="flex min-w-0 items-center gap-2.5">
+                                <span className="text-xs font-semibold tracking-wider text-[#E50914] uppercase">
+                                    Trailer
+                                </span>
+                                <span className="text-zinc-600" aria-hidden="true">
+                                    •
+                                </span>
+                                <DialogTitle className="truncate text-sm font-semibold text-white sm:text-base">
+                                    {currentMovie.title}
+                                </DialogTitle>
+                            </div>
+                        </div>
+                        <div className="relative flex aspect-video w-full items-center justify-center bg-black">
                             <iframe
                                 src={trailerUrl}
                                 title={`Trailer ${currentMovie.title}`}
-                                className="h-full w-full rounded-lg border border-[#27272A]"
+                                className="h-full w-full border-0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowFullScreen
                             />
+                        </div>
+                        <div className="flex items-center justify-between border-t border-[#27272A] bg-[#111114] px-5 py-3.5 text-xs text-zinc-400">
+                            <div className="flex min-w-0 items-center gap-2">
+                                <Film
+                                    className="size-3.5 shrink-0 text-zinc-400"
+                                    aria-hidden="true"
+                                />
+                                <span className="truncate">
+                                    {currentMovie.genres
+                                        ?.map((g) => g.name)
+                                        .join(' • ') || 'Bioskop Indonesia'}
+                                </span>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-2.5">
+                                <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setTrailerUrl(null)}
+                                    className="h-8 text-xs text-zinc-400 hover:text-white"
+                                >
+                                    Tutup
+                                </Button>
+                                <Link href={`/movies/${currentMovie.slug}`}>
+                                    <Button
+                                        type="button"
+                                        size="sm"
+                                        className="h-8 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
+                                    >
+                                        Beli Tiket
+                                    </Button>
+                                </Link>
+                            </div>
                         </div>
                     </DialogContent>
                 </Dialog>

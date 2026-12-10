@@ -81,10 +81,10 @@ export default function CustomerDashboardPage({
                         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                             {/* Left Side: Brand Text */}
                             <div className="max-w-2xl space-y-2 text-left">
-                                <span className="inline-block rounded border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-xs font-medium text-zinc-300">
+                                <span className="inline-block rounded-md border border-[#27272A] bg-[#18181B] px-2.5 py-1 text-xs font-medium text-zinc-300">
                                     Akun Member
                                 </span>
-                                <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                                <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                                     Dashboard Pengguna
                                 </h1>
                                 <p className="text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
@@ -97,9 +97,12 @@ export default function CustomerDashboardPage({
                             {/* Right Side: Action Buttons */}
                             <div className="flex shrink-0 flex-wrap items-center gap-3 md:justify-end">
                                 <Link href="/my-tickets">
-                                    <Button className="h-10 rounded-lg bg-blue-600 px-5 text-xs font-medium text-white transition-colors hover:bg-blue-700 sm:text-sm">
-                                        <Ticket className="mr-1.5 size-4" />
-                                        <span>
+                                    <Button className="h-10 rounded-lg bg-[#E50914] px-5 text-xs font-medium text-white transition-colors hover:bg-[#C10711] sm:text-sm">
+                                        <Ticket
+                                            className="mr-1.5 size-4"
+                                            aria-hidden="true"
+                                        />
+                                        <span className="tabular-nums">
                                             Tiket Saya (
                                             {stats.active_tickets_count})
                                         </span>
@@ -108,9 +111,12 @@ export default function CustomerDashboardPage({
                                 <Link href="/movies">
                                     <Button
                                         variant="outline"
-                                        className="h-10 rounded-lg border-[#27272A] bg-[#18181B] px-5 text-xs text-zinc-200 hover:bg-zinc-800 sm:text-sm"
+                                        className="h-10 rounded-lg border-[#27272A] bg-[#18181B] px-5 text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226] sm:text-sm"
                                     >
-                                        <Film className="mr-1.5 size-4 text-zinc-400" />
+                                        <Film
+                                            className="mr-1.5 size-4 text-zinc-400"
+                                            aria-hidden="true"
+                                        />
                                         <span>Katalog Film</span>
                                     </Button>
                                 </Link>
@@ -118,85 +124,77 @@ export default function CustomerDashboardPage({
                         </div>
                     </div>
 
-                    {/* Stats Grid: 4 columns desktop, 2 columns tablet, 1 column mobile */}
+                    {/* Stats Grid: 4 columns desktop, 2 columns tablet, 1 column mobile (No icon boxes) */}
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {/* Card 1: Active Tickets */}
                         <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
-                            <CardContent className="flex items-center justify-between p-5">
-                                <div className="space-y-1 text-left">
-                                    <p className="text-xs font-medium text-[#A1A1AA]">
-                                        Tiket Aktif
-                                    </p>
-                                    <h3 className="font-mono text-2xl font-bold text-white sm:text-3xl">
-                                        {stats.active_tickets_count}
-                                    </h3>
-                                    <p className="text-[11px] text-[#71717A]">
-                                        Siap digunakan di studio
-                                    </p>
+                            <CardContent className="space-y-2 p-5">
+                                <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
+                                    <span>Tiket Aktif</span>
+                                    <Ticket
+                                        className="size-4 text-[#71717A]"
+                                        aria-hidden="true"
+                                    />
                                 </div>
-                                <div className="shrink-0 rounded-lg border border-[#27272A] bg-[#111114] p-3 text-zinc-300">
-                                    <Ticket className="size-5" />
+                                <div className="font-mono text-2xl font-semibold text-white tabular-nums sm:text-3xl">
+                                    {stats.active_tickets_count}
                                 </div>
+                                <p className="text-xs text-[#71717A]">
+                                    Siap digunakan di studio
+                                </p>
                             </CardContent>
                         </Card>
 
-                        {/* Card 2: Total Bookings */}
                         <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
-                            <CardContent className="flex items-center justify-between p-5">
-                                <div className="space-y-1 text-left">
-                                    <p className="text-xs font-medium text-[#A1A1AA]">
-                                        Total Transaksi
-                                    </p>
-                                    <h3 className="font-mono text-2xl font-bold text-white sm:text-3xl">
-                                        {stats.total_bookings_count}
-                                    </h3>
-                                    <p className="text-[11px] text-[#71717A]">
-                                        {formatRupiah(stats.total_spent)}
-                                    </p>
+                            <CardContent className="space-y-2 p-5">
+                                <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
+                                    <span>Total Transaksi</span>
+                                    <CreditCard
+                                        className="size-4 text-[#71717A]"
+                                        aria-hidden="true"
+                                    />
                                 </div>
-                                <div className="shrink-0 rounded-lg border border-[#27272A] bg-[#111114] p-3 text-zinc-300">
-                                    <CreditCard className="size-5" />
+                                <div className="font-mono text-2xl font-semibold text-white tabular-nums sm:text-3xl">
+                                    {stats.total_bookings_count}
                                 </div>
+                                <p className="font-mono text-xs text-[#71717A] tabular-nums">
+                                    {formatRupiah(stats.total_spent)}
+                                </p>
                             </CardContent>
                         </Card>
 
-                        {/* Card 3: Total Seats */}
                         <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
-                            <CardContent className="flex items-center justify-between p-5">
-                                <div className="space-y-1 text-left">
-                                    <p className="text-xs font-medium text-[#A1A1AA]">
-                                        Tiket Terbeli
-                                    </p>
-                                    <h3 className="font-mono text-2xl font-bold text-white sm:text-3xl">
-                                        {stats.total_tickets_bought}
-                                    </h3>
-                                    <p className="text-[11px] text-[#71717A]">
-                                        Total kursi dipesan
-                                    </p>
+                            <CardContent className="space-y-2 p-5">
+                                <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
+                                    <span>Tiket Terbeli</span>
+                                    <Film
+                                        className="size-4 text-[#71717A]"
+                                        aria-hidden="true"
+                                    />
                                 </div>
-                                <div className="shrink-0 rounded-lg border border-[#27272A] bg-[#111114] p-3 text-zinc-300">
-                                    <Film className="size-5" />
+                                <div className="font-mono text-2xl font-semibold text-white tabular-nums sm:text-3xl">
+                                    {stats.total_tickets_bought}
                                 </div>
+                                <p className="text-xs text-[#71717A]">
+                                    Total kursi dipesan
+                                </p>
                             </CardContent>
                         </Card>
 
-                        {/* Card 4: Wishlist / Favorites */}
                         <Card className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
-                            <CardContent className="flex items-center justify-between p-5">
-                                <div className="space-y-1 text-left">
-                                    <p className="text-xs font-medium text-[#A1A1AA]">
-                                        Film Favorit
-                                    </p>
-                                    <h3 className="font-mono text-2xl font-bold text-white sm:text-3xl">
-                                        {stats.favorites_count}
-                                    </h3>
-                                    <p className="text-[11px] text-[#71717A]">
-                                        Tersimpan di wishlist
-                                    </p>
+                            <CardContent className="space-y-2 p-5">
+                                <div className="flex items-center justify-between text-xs font-medium text-[#A1A1AA]">
+                                    <span>Film Favorit</span>
+                                    <Heart
+                                        className="size-4 text-[#71717A]"
+                                        aria-hidden="true"
+                                    />
                                 </div>
-                                <div className="shrink-0 rounded-lg border border-[#27272A] bg-[#111114] p-3 text-zinc-300">
-                                    <Heart className="size-5" />
+                                <div className="font-mono text-2xl font-semibold text-white tabular-nums sm:text-3xl">
+                                    {stats.favorites_count}
                                 </div>
+                                <p className="text-xs text-[#71717A]">
+                                    Tersimpan di wishlist
+                                </p>
                             </CardContent>
                         </Card>
                     </div>
@@ -338,8 +336,11 @@ export default function CustomerDashboardPage({
                                                     href={`/tickets/${t.booking?.booking_code}`}
                                                     className="block"
                                                 >
-                                                    <Button className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#27272A] bg-[#111114] py-2 text-xs font-medium text-white transition-colors hover:border-transparent hover:bg-blue-600">
-                                                        <QrCode className="size-3.5" />
+                                                    <Button className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#27272A] bg-[#111114] text-xs font-medium text-white transition-colors hover:border-transparent hover:bg-[#E50914]">
+                                                        <QrCode
+                                                            className="size-3.5"
+                                                            aria-hidden="true"
+                                                        />
                                                         <span>
                                                             Lihat E-Ticket
                                                         </span>
@@ -352,7 +353,10 @@ export default function CustomerDashboardPage({
                             </div>
                         ) : (
                             <div className="space-y-3 rounded-xl border border-[#27272A] bg-[#111114] p-8 text-center sm:p-10">
-                                <Ticket className="mx-auto size-8 text-[#71717A]" />
+                                <Ticket
+                                    className="mx-auto size-8 text-[#71717A]"
+                                    aria-hidden="true"
+                                />
                                 <div className="space-y-0.5">
                                     <h3 className="text-sm font-semibold text-zinc-200">
                                         Belum Ada Tiket Bioskop Aktif
@@ -366,7 +370,7 @@ export default function CustomerDashboardPage({
                                     href="/movies"
                                     className="inline-block pt-1"
                                 >
-                                    <Button className="rounded-lg bg-[#E50914] px-4 py-2 text-xs font-medium text-white hover:bg-red-700">
+                                    <Button className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]">
                                         Pesan Tiket Sekarang
                                     </Button>
                                 </Link>
@@ -377,7 +381,7 @@ export default function CustomerDashboardPage({
                     {/* Section: Recent Booking Transactions */}
                     <div className="space-y-4">
                         <div className="border-b border-[#27272A] pb-3">
-                            <h2 className="text-lg font-bold text-white sm:text-xl">
+                            <h2 className="text-lg font-semibold text-white sm:text-xl">
                                 Riwayat Pemesanan Terakhir
                             </h2>
                             <p className="text-xs text-[#71717A]">
@@ -388,24 +392,24 @@ export default function CustomerDashboardPage({
                         <Card className="overflow-hidden rounded-xl border-[#27272A] bg-[#18181B] shadow-none">
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs">
-                                    <thead className="border-b border-[#27272A] bg-[#111114] text-[11px] tracking-wider text-[#A1A1AA] uppercase">
+                                    <thead className="border-b border-[#27272A] bg-[#111114] text-xs text-[#A1A1AA]">
                                         <tr>
-                                            <th className="px-4 py-3 font-semibold">
+                                            <th className="px-4 py-3 font-medium">
                                                 Kode
                                             </th>
-                                            <th className="px-4 py-3 font-semibold">
-                                                Film & Bioskop
+                                            <th className="px-4 py-3 font-medium">
+                                                Film dan Bioskop
                                             </th>
-                                            <th className="px-4 py-3 font-semibold">
+                                            <th className="px-4 py-3 font-medium">
                                                 Kursi
                                             </th>
-                                            <th className="px-4 py-3 font-semibold">
+                                            <th className="px-4 py-3 font-medium">
                                                 Total
                                             </th>
-                                            <th className="px-4 py-3 font-semibold">
+                                            <th className="px-4 py-3 font-medium">
                                                 Status
                                             </th>
-                                            <th className="px-4 py-3 text-right font-semibold">
+                                            <th className="px-4 py-3 text-right font-medium">
                                                 Aksi
                                             </th>
                                         </tr>
@@ -417,11 +421,11 @@ export default function CustomerDashboardPage({
                                                     key={b.id}
                                                     className="transition-colors hover:bg-zinc-800/30"
                                                 >
-                                                    <td className="px-4 py-3.5 font-mono font-medium text-white">
+                                                    <td className="px-4 py-3.5 font-mono font-medium text-white tabular-nums">
                                                         <span>
                                                             {b.booking_code}
                                                         </span>
-                                                        <div className="text-[10px] text-[#71717A]">
+                                                        <div className="font-sans text-[11px] text-[#71717A]">
                                                             {new Date(
                                                                 b.created_at,
                                                             ).toLocaleDateString(
@@ -453,7 +457,7 @@ export default function CustomerDashboardPage({
                                                         </div>
                                                     </td>
                                                     <td className="px-4 py-3.5">
-                                                        <span className="font-mono text-zinc-300">
+                                                        <span className="font-mono text-zinc-300 tabular-nums">
                                                             {b.booking_seats
                                                                 ?.map(
                                                                     (s) =>
@@ -462,13 +466,13 @@ export default function CustomerDashboardPage({
                                                                 .join(', ')}
                                                         </span>
                                                     </td>
-                                                    <td className="px-4 py-3.5 font-mono font-semibold text-white">
+                                                    <td className="px-4 py-3.5 font-mono font-semibold text-white tabular-nums">
                                                         {formatRupiah(
                                                             b.total_amount,
                                                         )}
                                                     </td>
                                                     <td className="px-4 py-3.5">
-                                                        <span className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[10px] font-medium text-zinc-300">
+                                                        <span className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
                                                             {b.status === 'paid'
                                                                 ? 'Lunas'
                                                                 : b.status ===
@@ -486,7 +490,7 @@ export default function CustomerDashboardPage({
                                                                 <Button
                                                                     size="sm"
                                                                     variant="outline"
-                                                                    className="h-7 rounded-lg border-[#27272A] bg-[#111114] text-xs text-zinc-200 hover:text-white"
+                                                                    className="h-8 rounded-lg border-[#27272A] bg-[#111114] text-xs text-zinc-200 hover:border-zinc-700 hover:text-white"
                                                                 >
                                                                     Tiket
                                                                 </Button>
@@ -500,7 +504,7 @@ export default function CustomerDashboardPage({
                                                                 >
                                                                     <Button
                                                                         size="sm"
-                                                                        className="h-7 rounded-lg bg-emerald-600 text-xs font-medium text-white hover:bg-emerald-700"
+                                                                        className="h-8 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]"
                                                                     >
                                                                         Bayar
                                                                     </Button>
@@ -513,7 +517,7 @@ export default function CustomerDashboardPage({
                                                                             b.booking_code,
                                                                         )
                                                                     }
-                                                                    className="h-7 px-2 text-xs text-[#71717A] hover:text-red-400"
+                                                                    className="h-8 px-2 text-xs text-[#71717A] hover:text-red-400"
                                                                 >
                                                                     Batal
                                                                 </Button>

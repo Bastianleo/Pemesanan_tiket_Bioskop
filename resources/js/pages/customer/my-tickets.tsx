@@ -42,15 +42,12 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                     {/* Header Banner */}
                     <div className="flex flex-col gap-6 border-b border-[#27272A] pb-6 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1 text-left">
-                            <span className="text-xs font-medium tracking-wider text-[#71717A] uppercase">
-                                Dompet Digital
-                            </span>
-                            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                                 Tiket Bioskop Saya
                             </h1>
                             <p className="max-w-xl text-xs text-[#A1A1AA] sm:text-sm">
-                                Akses tiket aktif Anda untuk langsung scan QR
-                                code di depan pintu studio bioskop.
+                                Akses e-ticket aktif Anda untuk dipindai di
+                                pintu masuk studio.
                             </p>
                         </div>
 
@@ -58,15 +55,21 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                             <Link href="/dashboard">
                                 <Button
                                     variant="outline"
-                                    className="h-9 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:bg-zinc-800"
+                                    className="h-9 rounded-lg border-[#27272A] bg-[#18181B] text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226]"
                                 >
-                                    <ArrowLeft className="mr-1.5 size-3.5" />
+                                    <ArrowLeft
+                                        className="mr-1.5 size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     <span>Dashboard</span>
                                 </Button>
                             </Link>
                             <Link href="/movies">
-                                <Button className="h-9 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-red-700">
-                                    <Film className="mr-1.5 size-3.5" />
+                                <Button className="h-9 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]">
+                                    <Film
+                                        className="mr-1.5 size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     <span>Beli Tiket</span>
                                 </Button>
                             </Link>
@@ -74,11 +77,17 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                     </div>
 
                     {/* Filter Tabs */}
-                    <div className="flex items-center gap-2 border-b border-[#27272A] pb-3">
+                    <div
+                        role="tablist"
+                        aria-label="Filter status tiket"
+                        className="flex items-center gap-2 border-b border-[#27272A] pb-3"
+                    >
                         <button
                             type="button"
+                            role="tab"
+                            aria-selected={activeTab === 'active'}
                             onClick={() => setActiveTab('active')}
-                            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                            className={`h-9 rounded-lg px-4 text-xs font-medium tabular-nums transition-colors ${
                                 activeTab === 'active'
                                     ? 'bg-[#E50914] text-white'
                                     : 'text-[#A1A1AA] hover:bg-[#18181B] hover:text-white'
@@ -89,14 +98,16 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
 
                         <button
                             type="button"
+                            role="tab"
+                            aria-selected={activeTab === 'past'}
                             onClick={() => setActiveTab('past')}
-                            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                            className={`h-9 rounded-lg px-4 text-xs font-medium tabular-nums transition-colors ${
                                 activeTab === 'past'
                                     ? 'bg-[#E50914] text-white'
                                     : 'text-[#A1A1AA] hover:bg-[#18181B] hover:text-white'
                             }`}
                         >
-                            Riwayat Lampau ({pastTickets.data?.length ?? 0})
+                            Riwayat ({pastTickets.data?.length ?? 0})
                         </button>
                     </div>
 
@@ -147,8 +158,8 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                                                         </div>
 
                                                         <div className="min-w-0 flex-1 space-y-1 text-left">
-                                                            <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
-                                                                AKTIF
+                                                            <span className="inline-block rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-400">
+                                                                Aktif
                                                             </span>
                                                             <h3 className="truncate text-sm font-semibold text-white">
                                                                 {
@@ -180,9 +191,9 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                                                         </div>
                                                     </div>
 
-                                                    <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] p-3 text-xs">
+                                                    <div className="flex items-center justify-between rounded-lg border border-[#27272A] bg-[#111114] p-3 text-xs tabular-nums">
                                                         <div className="text-left">
-                                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                                            <span className="block text-[11px] text-[#71717A]">
                                                                 Jadwal
                                                             </span>
                                                             <span className="font-medium text-zinc-200">
@@ -204,10 +215,10 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                                                             </span>
                                                         </div>
                                                         <div className="text-right">
-                                                            <span className="block text-[10px] font-medium text-[#71717A] uppercase">
+                                                            <span className="block text-[11px] text-[#71717A]">
                                                                 Kursi
                                                             </span>
-                                                            <span className="font-mono text-sm font-bold text-white">
+                                                            <span className="font-mono text-sm font-semibold text-white">
                                                                 {
                                                                     ticket.seat
                                                                         ?.row_label
@@ -221,13 +232,16 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                                                     </div>
                                                 </div>
 
-                                                <div className="grid grid-cols-2 gap-2 border-t border-[#27272A] pt-2">
+                                                <div className="grid grid-cols-2 gap-2 border-t border-[#27272A] pt-3">
                                                     <Link
                                                         href={`/tickets/${ticket.booking?.booking_code}`}
                                                         className="block"
                                                     >
-                                                        <Button className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 py-1.5 text-xs font-medium text-white hover:bg-blue-700">
-                                                            <QrCode className="size-3.5" />
+                                                        <Button className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#E50914] text-xs font-medium text-white hover:bg-[#C10711]">
+                                                            <QrCode
+                                                                className="size-3.5"
+                                                                aria-hidden="true"
+                                                            />
                                                             <span>Scan QR</span>
                                                         </Button>
                                                     </Link>
@@ -240,9 +254,12 @@ export default function MyTicketsPage({ activeTickets, pastTickets }: Props) {
                                                     >
                                                         <Button
                                                             variant="outline"
-                                                            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border-[#27272A] bg-[#111114] py-1.5 text-xs text-zinc-200 hover:bg-zinc-800"
+                                                            className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border-[#27272A] bg-[#111114] text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226]"
                                                         >
-                                                            <Download className="size-3.5" />
+                                                            <Download
+                                                                className="size-3.5"
+                                                                aria-hidden="true"
+                                                            />
                                                             <span>PDF</span>
                                                         </Button>
                                                     </a>

@@ -101,12 +101,12 @@ export default function AdminStudiosIndex({ studios, cinemas }: Props) {
             <Head title="Manajemen Studio & Denah Kursi - Admin" />
 
             <div className="space-y-6">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-4 border-b border-[#27272A] pb-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold tracking-tight text-white">
+                        <h1 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                             Manajemen Studio & Teater
                         </h1>
-                        <p className="text-sm text-zinc-400">
+                        <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
                             Kelola kapasitas, tipe audio visual studio, dan
                             denah kursi per teater.
                         </p>
@@ -114,79 +114,108 @@ export default function AdminStudiosIndex({ studios, cinemas }: Props) {
 
                     <Button
                         onClick={() => setIsCreateOpen(true)}
-                        className="bg-blue-600 font-medium text-white hover:bg-blue-700"
+                        className="h-9 rounded-lg bg-[#E50914] px-4 text-xs font-medium text-white hover:bg-[#C10711]"
                     >
-                        <Plus className="mr-1.5 size-4" />
+                        <Plus className="mr-1.5 size-4" aria-hidden="true" />
                         Tambah Studio Baru
                     </Button>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {studios.data.map((s) => (
-                        <Card
-                            key={s.id}
-                            className="border-zinc-800/80 bg-zinc-900/40 backdrop-blur-sm"
-                        >
-                            <CardContent className="p-5">
-                                <div className="flex items-start justify-between">
-                                    <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-2.5 text-red-500">
-                                        <Layers className="size-5" />
-                                    </div>
-                                    {getTypeBadge(
-                                        s.studio_type || s.type || 'regular',
-                                    )}
-                                </div>
+                {studios.data.length === 0 ? (
+                    <div className="flex h-56 flex-col items-center justify-center rounded-xl border border-[#27272A] bg-[#111114] p-6 text-center">
+                        <Layers
+                            className="mb-2.5 size-8 text-[#71717A]"
+                            aria-hidden="true"
+                        />
+                        <h3 className="text-sm font-semibold text-white">
+                            Belum Ada Studio Terdaftar
+                        </h3>
+                        <p className="mt-1 text-xs text-[#71717A]">
+                            Tambahkan studio baru untuk mulai mengatur denah
+                            kursi dan jadwal tayang.
+                        </p>
+                    </div>
+                ) : (
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {studios.data.map((s) => (
+                            <Card
+                                key={s.id}
+                                className="rounded-xl border-[#27272A] bg-[#18181B] shadow-none transition-colors hover:border-zinc-700"
+                            >
+                                <CardContent className="flex h-full flex-col justify-between p-5">
+                                    <div>
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="flex items-center gap-2">
+                                                <Layers
+                                                    className="size-4 shrink-0 text-[#E50914]"
+                                                    aria-hidden="true"
+                                                />
+                                                <h3 className="text-base font-semibold text-white">
+                                                    {s.name}
+                                                </h3>
+                                            </div>
+                                            {getTypeBadge(
+                                                s.studio_type ||
+                                                    s.type ||
+                                                    'regular',
+                                            )}
+                                        </div>
 
-                                <div className="mt-4">
-                                    <h3 className="text-base font-semibold text-white">
-                                        {s.name}
-                                    </h3>
-                                    <p className="mt-1 text-xs font-medium text-zinc-400">
-                                        {s.cinema?.name} ({s.cinema?.city})
-                                    </p>
-                                    <div className="mt-2 flex items-center gap-3 text-xs text-zinc-500">
-                                        <span>
-                                            Kapasitas:{' '}
-                                            <strong className="text-zinc-200">
-                                                {s.seats_count || s.total_seats}{' '}
-                                                Kursi
-                                            </strong>
-                                        </span>
-                                        <span>•</span>
-                                        <span>
-                                            Multiplier:{' '}
-                                            <strong className="text-zinc-200">
-                                                {s.price_multiplier}x
-                                            </strong>
-                                        </span>
+                                        <p className="mt-2.5 text-xs font-medium text-[#A1A1AA]">
+                                            {s.cinema?.name} ({s.cinema?.city})
+                                        </p>
+                                        <div className="mt-2 flex items-center gap-3 text-xs text-[#71717A] tabular-nums">
+                                            <span>
+                                                Kapasitas:{' '}
+                                                <strong className="text-zinc-200">
+                                                    {s.seats_count ||
+                                                        s.total_seats}{' '}
+                                                    kursi
+                                                </strong>
+                                            </span>
+                                            <span aria-hidden="true">•</span>
+                                            <span>
+                                                Multiplier:{' '}
+                                                <strong className="font-mono text-zinc-200">
+                                                    {s.price_multiplier}x
+                                                </strong>
+                                            </span>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div className="mt-5 flex items-center justify-between border-t border-zinc-800/80 pt-3">
-                                    <Link href={`/admin/studios/${s.id}`}>
+                                    <div className="mt-5 flex items-center justify-between border-t border-[#27272A] pt-3">
+                                        <Link href={`/admin/studios/${s.id}`}>
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                className="h-8 rounded-lg border-[#27272A] bg-[#111114] text-xs text-zinc-200 hover:border-zinc-700 hover:bg-[#222226] hover:text-white"
+                                            >
+                                                <Grid3X3
+                                                    className="mr-1.5 size-3.5 text-[#E50914]"
+                                                    aria-hidden="true"
+                                                />
+                                                Denah Kursi
+                                            </Button>
+                                        </Link>
+
                                         <Button
-                                            variant="outline"
-                                            size="sm"
-                                            className="h-8 border-zinc-700 bg-zinc-800/60 text-xs text-zinc-200 hover:border-red-600 hover:text-white"
+                                            variant="ghost"
+                                            size="icon"
+                                            aria-label={`Hapus studio ${s.name}`}
+                                            onClick={() => handleDelete(s)}
+                                            className="size-8 text-red-400 hover:bg-red-950/40 hover:text-red-300"
                                         >
-                                            <Grid3X3 className="mr-1.5 size-3.5 text-red-400" />
-                                            Denah Kursi
+                                            <Trash2
+                                                className="size-3.5"
+                                                aria-hidden="true"
+                                            />
                                         </Button>
-                                    </Link>
-
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => handleDelete(s)}
-                                        className="h-8 text-red-400 hover:text-red-300"
-                                    >
-                                        <Trash2 className="size-3.5" />
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        ))}
+                    </div>
+                )}
 
                 {/* Create Studio Modal */}
                 <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -370,14 +399,14 @@ export default function AdminStudiosIndex({ studios, cinemas }: Props) {
                                     type="button"
                                     variant="outline"
                                     onClick={() => setIsCreateOpen(false)}
-                                    className="border-zinc-800"
+                                    className="border-[#27272A] bg-[#18181B] text-zinc-200 hover:bg-[#222226]"
                                 >
                                     Batal
                                 </Button>
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="bg-emerald-600 font-medium text-white hover:bg-emerald-700"
+                                    className="bg-[#E50914] font-medium text-white hover:bg-[#C10711]"
                                 >
                                     Buat Studio & Denah
                                 </Button>
